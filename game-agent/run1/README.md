@@ -67,7 +67,12 @@ host starter 0.093, start step plus no wait 0.138.
 | 0.09 to 0.14 | Better than the starter, but a v2 feature costs points | Switch features off one at a time |
 | Under 0.09 | Something misfires (likely the start step or breaker on gameplay) | Read the submission log |
 
-**Result:** _pending (about 6 h after submission)._
+**Result (25 Nov 2026): public score 0.134.**
+
+This ties the start step plus no wait notebook (0.138, and 0.145 when its author reran it) within run-to-run noise.
+So v2 keeps the known gain over the starter (0.093), but its extra features (fine change detection, prompt feedback,
+frozen-screen breaker, `clicks` macro) show no measurable gain on the public board. The public score mixes the 4
+sample games with 12 unseen ones, so this cannot yet say whether v2 is better or worse on unseen games alone.
 
 ## Files
 
