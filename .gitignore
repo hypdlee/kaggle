@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+santa_work/
+*.pkl
+wins.jsonl*
+submission*.csv
