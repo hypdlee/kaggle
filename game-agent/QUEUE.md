@@ -14,7 +14,7 @@ Scores move about 0.001 to 0.01 between runs of the same notebook, so treat gaps
 | Run | Status | Condition | Settings (all others as listed above) | Question it answers |
 | --- | --- | --- | --- | --- |
 | run4 | done: 0.317 | none | `V3_ENABLE = False` | Does the "barely changed" fix alone hold 0.320? (tie) |
-| run5 | todo | none | **No new version.** In the Submit dialog pick notebook version "Version 3" (run 2's version, 0.320) unchanged | How big is the run-to-run noise? If the rerun lands more than 0.01 from 0.320, single submissions cannot rank the flag tests below |
+| run5 | submitted 27 Nov 00:08 | none | **No new version.** In the Submit dialog pick notebook version "Version 3" (run 2's version, 0.320) unchanged | How big is the run-to-run noise? If the rerun lands more than 0.01 from 0.320, single submissions cannot rank the flag tests below |
 | run6 | todo | none | `V3_ENABLE = True`, `PROBE_ENABLE = True`, `SCORE_ENABLE = False`, `CONTROLLERS_ENABLE = False` | Does the key probe alone help? |
 | run7 | todo | none | `V3_ENABLE = True`, `PROBE_ENABLE = False`, `SCORE_ENABLE = True`, `CONTROLLERS_ENABLE = False` | Do score reading and the bold hint help (no controller arms)? |
 | run8 | todo | none | `V3_ENABLE = False`, `QUIET_HINT_S = 99999.0` | Is any "barely changed" hint better than none? |
