@@ -1,5 +1,7 @@
 # Game Agent: Run 4
 
+**Submitted:** 26 Nov 2026 17:39 (Kaggle notebook juniorak/gga-public-solver, version 7, named "run4: v2 + fix, V3_ENABLE False"). The version ran cleanly in 355 s: `V3_ENABLE=False` confirmed, solvers loaded, 0 refused actions, placeholder `submission.parquet` written.
+
 **Result:** _pending (about 6 h after submission)._
 
 ## What run 4 is
