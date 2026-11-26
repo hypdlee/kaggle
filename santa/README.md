@@ -49,7 +49,7 @@ depth-6 meet-in-the-middle per target (3+3 split), which is a GPU-sized job.
 `bash santa/daily.sh WORKDIR [RECOMB_MINUTES]` pulls every public GitHub mirror of the competition
 (the known list in `repos.txt` plus repos updated in the last 4 days), merges them with any CSVs you
 drop in `WORKDIR/extra/` (e.g. Kaggle datasets such as Asterios Panoras's `best_programs.csv`) and
-earlier outputs in `WORKDIR/out/`, runs recombination on a rotating sixth of the puzzles, and writes
+earlier outputs in `WORKDIR/out/`, runs recombination on a rotating 1/24 of the puzzles (a different slice each hour), and writes
 `WORKDIR/out/submission_<score>.csv` only after two independent replay checks pass
 (`santa.py validate` and `verify2.py`).
 

@@ -24,9 +24,9 @@ P=$(find -L mirrors -name puzzles.csv -size +300k | head -1); cp "$P" puzzles.cs
 mkdir -p extra
 python3 "$HERE/santa.py" merge puzzles.csv merged.csv mirrors extra out | tail -3
 python3 "$HERE/santa.py" pool puzzles.csv pool.pkl mirrors extra out | tail -1
-# 4. recombination on a rotating shard (different puzzles each day)
-day=$(( $(date -u +%j) % 6 ))
-timeout "$((MIN*60))" python3 "$HERE/santa.py" recomb puzzles.csv pool.pkl wins.jsonl --tl 15 --workers "$(nproc)" --shard "$day/6" | grep WIN
+# 4. recombination on a rotating shard: 1/24 of the puzzles, a different slice each hour
+day=$(( 10#$(date -u +%H) ))
+timeout "$((MIN*60))" python3 "$HERE/santa.py" recomb puzzles.csv pool.pkl wins.jsonl --tl 15 --workers "$(nproc)" --shard "$day/24" | grep WIN
 python3 "$HERE/santa.py" apply puzzles.csv merged.csv wins.jsonl best.csv 2>/dev/null || cp merged.csv best.csv
 # 5. validate twice, name by score
 python3 "$HERE/santa.py" validate puzzles.csv best.csv | tail -1
