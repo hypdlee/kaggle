@@ -3,3 +3,6 @@ from dataclasses import dataclass, field
 class Action:
     tool: str
     params: dict = field(default_factory=dict)
+
+Observation = object
+ToolSpec = object
