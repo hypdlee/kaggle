@@ -1,0 +1,34 @@
+# Game Agent: Run 4
+
+**Result:** _pending (about 6 h after submission)._
+
+## What run 4 is
+
+The run 3 notebook with two settings changed:
+
+- `V3_ENABLE = False` in cell 2c: the v3 layers (key probe, genre arms, score reading) are off, so unseen games play
+  plain v2.
+- `RUN_V3_SMOKE = False` in cell 3b: nothing to smoke-test with v3 off.
+
+So the only difference from run 2 (0.320) is the v2 fix carried in run 3: the "screen has barely changed" hint now
+uses the fine grid, so small moving sprites count as gameplay instead of a stuck screen.
+
+Checked before saving: every code cell compiles, and with the solvers routed in, unseen games run with no probe, no
+score reads and no arm switching (plain v2 behaviour).
+
+Kaggle inputs: the competition data; Models > Gemma 4 > Other > `gemma-4-31b-it-qat-w4a16-ct` > V2;
+Notebooks > "GGA Public Solver" (version 11). Accelerator RTX Pro 6000, internet off. The preflight cell checks them.
+
+## Why
+
+Run 3 scored 0.313 against run 2's 0.320. Run 3 changed two things at once (the v2 fix and the v3 layers), so run 4
+separates them.
+
+## How to read the result
+
+| Run 4 score | Meaning | Next |
+| --- | --- | --- |
+| 0.320 or above | The fix is fine; the v3 layers cost the points | Re-enable v3 one layer at a time, probe first |
+| Below about 0.31 | The fix itself hurt | Revert the fix and keep run 2 |
+
+Scores move by about 0.001 to 0.01 between runs of the same notebook, so a gap under about 0.01 is not decisive.
