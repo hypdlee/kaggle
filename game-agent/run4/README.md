@@ -2,7 +2,12 @@
 
 **Submitted:** 26 Nov 2026 17:39 (Kaggle notebook juniorak/gga-public-solver, version 7, named "run4: v2 + fix, V3_ENABLE False"). The version ran cleanly in 355 s: `V3_ENABLE=False` confirmed, solvers loaded, 0 refused actions, placeholder `submission.parquet` written.
 
-**Result:** _pending (about 6 h after submission)._
+**Result (26 Nov 2026): public score 0.317.**
+
+Run 2 scored 0.320 and run 3 scored 0.313, so the "barely changed" fix alone is a tie with run 2 (-0.003), and the v3
+layers on top of it are a tie too (-0.004). All three runs sit within 0.007 of each other, which is inside the 0.001 to
+0.01 the host says the same notebook moves between runs. None of these changes made a measurable difference on the
+12 unseen games, in either direction.
 
 ## What run 4 is
 

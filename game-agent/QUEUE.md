@@ -13,13 +13,16 @@ Scores move about 0.001 to 0.01 between runs of the same notebook, so treat gaps
 
 | Run | Status | Condition | Settings (all others as listed above) | Question it answers |
 | --- | --- | --- | --- | --- |
-| run4 | submitted 26 Nov 17:39 | none | `V3_ENABLE = False` | Does the "barely changed" fix alone hold 0.320? |
-| run5 | todo | none | `V3_ENABLE = True`, `PROBE_ENABLE = True`, `SCORE_ENABLE = False`, `CONTROLLERS_ENABLE = False` | Does the key probe alone help? |
-| run6 | todo | none | `V3_ENABLE = True`, `PROBE_ENABLE = False`, `SCORE_ENABLE = True`, `CONTROLLERS_ENABLE = False` | Do score reading and the bold hint help (no controller arms)? |
-| run7 | todo | none | `V3_ENABLE = False`, `QUIET_HINT_S = 99999.0` | Is any "barely changed" hint better than none? |
-| run8 | todo | run5, run6 and run7 all scored | the best-scoring settings among runs 2 to 7, combined (each layer on only if its own run beat run 2 by at least 0.005) | Best combination |
+| run4 | done: 0.317 | none | `V3_ENABLE = False` | Does the "barely changed" fix alone hold 0.320? (tie) |
+| run5 | todo | none | **No new version.** In the Submit dialog pick notebook version "Version 3" (run 2's version, 0.320) unchanged | How big is the run-to-run noise? If the rerun lands more than 0.01 from 0.320, single submissions cannot rank the flag tests below |
+| run6 | todo | none | `V3_ENABLE = True`, `PROBE_ENABLE = True`, `SCORE_ENABLE = False`, `CONTROLLERS_ENABLE = False` | Does the key probe alone help? |
+| run7 | todo | none | `V3_ENABLE = True`, `PROBE_ENABLE = False`, `SCORE_ENABLE = True`, `CONTROLLERS_ENABLE = False` | Do score reading and the bold hint help (no controller arms)? |
+| run8 | todo | none | `V3_ENABLE = False`, `QUIET_HINT_S = 99999.0` | Is any "barely changed" hint better than none? |
+| run9 | todo | runs 6, 7 and 8 all scored | the best-scoring settings among runs 2 to 8, combined (each layer on only if its own run beat run 2 by at least 0.005) | Best combination |
 
 Rules for the task:
+- A row that says **No new version** skips making a version: open the Submit dialog, choose the named existing
+  version, check output file submission.parquet, submit.
 - One submission per cycle, never more than 2 per day from this task (the daily limit is 5).
 - If a version's log shows an error, a missing input, or no `wrote placeholder ... submission.parquet` line, do not
   submit it; mark the row `failed: <reason>` and stop.
