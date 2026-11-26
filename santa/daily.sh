@@ -19,7 +19,7 @@ while read -r r; do
   else timeout 120 git clone -q --depth 1 "https://github.com/$r" "$d" >/dev/null 2>&1 || rm -rf "$d"; fi
 done < repos.txt
 # 2. official puzzles (identical copies live in several mirrors)
-P=$(find -L mirrors -name puzzles.csv -size +300k | head -1); cp "$P" puzzles.csv
+P=$(find -L mirrors extra -name puzzles.csv -size +300k 2>/dev/null | head -1); cp "$P" puzzles.csv
 # 3. merge everything (mirrors + any extra CSVs dropped in $W/extra)
 mkdir -p extra
 python3 "$HERE/santa.py" merge puzzles.csv merged.csv mirrors extra out | tail -3

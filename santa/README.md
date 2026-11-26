@@ -54,3 +54,20 @@ earlier outputs in `WORKDIR/out/`, runs recombination on a rotating 1/24 of the 
 (`santa.py validate` and `verify2.py`).
 
 This repository is public: commit code only, never submission CSVs or `wins.jsonl`.
+
+## Hourly auto-submit on your own PC (WSL2 Ubuntu)
+
+Your PC can reach Kaggle, so it also pulls the Kaggle-only sources (competition datasets and the
+outputs of the best public notebooks), which the cloud runs cannot.
+
+1. `git clone -b santa-2026 https://github.com/hypdlee/kaggle ~/kaggle`
+2. `pip install --break-system-packages kaggle ortools` (or inside a venv)
+3. Kaggle API token: kaggle.com > Settings > API > Create New Token, then
+   `mkdir -p ~/.kaggle && mv /mnt/c/Users/<you>/Downloads/kaggle.json ~/.kaggle/ && chmod 600 ~/.kaggle/kaggle.json`
+4. Test one cycle without submitting: `python3 ~/kaggle/santa/auto.py --once --dry-run`
+5. Run forever, one cycle per hour: `tmux new -s santa 'python3 ~/kaggle/santa/auto.py --loop'`
+   (detach with Ctrl-b d; keep Windows from sleeping). Log: `~/santa_work/auto.log`.
+
+It submits only when the new file passed both validators, re-checks it once more, and is strictly
+better than your best submitted score on Kaggle; otherwise it skips. Update the code with
+`git -C ~/kaggle pull` (the loop picks up changes on its next cycle).

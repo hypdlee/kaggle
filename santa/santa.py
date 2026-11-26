@@ -27,7 +27,10 @@ def iter_csvs(srcs):
                 pass
 
 def parse(text):
-    if not text.startswith('id,program'): return None
+    # any CSV with 'id' and 'program' columns (submissions, best_programs.csv, ...)
+    head = text.split('\n', 1)[0].lstrip('\ufeff')
+    cols = [c.strip().strip('"') for c in head.split(',')]
+    if 'id' not in cols or 'program' not in cols: return None
     S = {}
     for r in csv.DictReader(io.StringIO(text)):
         try: S[r['id']] = json.loads(r['program'])
