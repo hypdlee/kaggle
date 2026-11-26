@@ -10,6 +10,7 @@ games, so differences between them come from the unseen games only.
 | run2 | 25 Nov | v2 | **0.320** | `run2` |
 | run3 | 26 Nov | v3 (v2 + fix + probe + genre arms + score learning) | 0.313 | `run3` |
 | run4 | 26 Nov 17:39 | v2 + "barely changed" fix (`V3_ENABLE = False`) | 0.317 | `run4` |
+| run5 | 27 Nov 00:08 | v2, identical to run 2 (Version 3 resubmitted, noise check) | pending | `run5` |
 
 Current best final pick: **run 2 (0.320)**.
 
