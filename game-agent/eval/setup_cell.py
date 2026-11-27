@@ -8,8 +8,17 @@ from pathlib import Path
 T0 = time.time()
 INPUT = Path('/kaggle/input')
 problems = []
-gpu = subprocess.run(['nvidia-smi', '--query-gpu=name', '--format=csv,noheader'], capture_output=True,
-                     text=True).stdout.strip() if Path('/usr/bin/nvidia-smi').exists() else ''
+# nvidia-smi is not always at /usr/bin (newer images), so search the PATH and fall back to torch.
+smi = shutil.which('nvidia-smi') or next((p for p in ('/usr/bin/nvidia-smi', '/usr/local/nvidia/bin/nvidia-smi',
+                                                      '/usr/local/bin/nvidia-smi') if Path(p).exists()), None)
+gpu = subprocess.run([smi, '--query-gpu=name', '--format=csv,noheader'], capture_output=True,
+                     text=True).stdout.strip() if smi else ''
+if not gpu:
+    try:
+        import torch
+        gpu = torch.cuda.get_device_name(0) if torch.cuda.is_available() else ''
+    except Exception as e:
+        print('torch GPU check failed:', e)
 harness_file = next(INPUT.rglob('gga/protocol.py'), None)
 kit_dir = next(INPUT.rglob('kit/wheels'), None)
 games_tool = next(INPUT.rglob('tools/extra_games_score.py'), None)
