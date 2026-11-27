@@ -34,3 +34,5 @@ Rules for the task:
 - When every row is done, stop submitting and write a summary in `RESULTS.md` with the recommended 2 final picks.
 
 run9 question: do 512 px frames help on the leaderboard too? Offline eval2 had them at +0.08 over three 768 px runs.
+
+| run10 | submitted 27 Nov 21:25 | fork of public GGA Agent 0.339+ (Qwen3.8-Flash-Next), unchanged | New base: confirm about 0.33 to 0.34 on our account |

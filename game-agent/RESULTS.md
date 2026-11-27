@@ -60,3 +60,4 @@ probably all the same agent within noise. Small setting tweaks are not where the
 Changes to the eval before trusting it again: give each baseline repeat a small random perturbation (for example a
 different start delay per game) so repeats differ the way a real change does, and run 3 such repeats to get the
 actual spread.
+| run10 | 27 Nov 21:25 | fork of public GGA Agent 0.339+ (Qwen3.8-Flash-Next) | pending | `run10` |
