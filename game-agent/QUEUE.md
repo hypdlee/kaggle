@@ -17,7 +17,7 @@ of 0.003 or more as a signal worth acting on. Runs 6 and 7 keep the "barely chan
 | --- | --- | --- | --- | --- |
 | run4 | done: 0.317 | none | `V3_ENABLE = False` | Does the "barely changed" fix alone hold 0.320? (tie) |
 | run5 | done: 0.321 | none | **No new version.** In the Submit dialog pick notebook version "Version 3" (run 2's version, 0.320) unchanged | How big is the run-to-run noise? If the rerun lands more than 0.01 from 0.320, single submissions cannot rank the flag tests below |
-| run6 | todo | none | `V3_ENABLE = True`, `PROBE_ENABLE = True`, `SCORE_ENABLE = False`, `CONTROLLERS_ENABLE = False` | Does the key probe alone help? |
+| run6 | submitted 27 Nov 08:05 | none | `V3_ENABLE = True`, `PROBE_ENABLE = True`, `SCORE_ENABLE = False`, `CONTROLLERS_ENABLE = False` | Does the key probe alone help? |
 | run7 | todo | none | `V3_ENABLE = True`, `PROBE_ENABLE = False`, `SCORE_ENABLE = True`, `CONTROLLERS_ENABLE = False` | Do score reading and the bold hint help (no controller arms)? |
 | run8 | todo | none | `V3_ENABLE = False`, `QUIET_HINT_S = 99999.0` | Is any "barely changed" hint better than none? |
 | run9 | todo | runs 6, 7 and 8 all scored | the best-scoring settings among runs 2 to 8, combined (each layer on only if its own run beat run 2 by at least 0.005) | Best combination |

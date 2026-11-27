@@ -11,6 +11,7 @@ games, so differences between them come from the unseen games only.
 | run3 | 26 Nov | v3 (v2 + fix + probe + genre arms + score learning) | 0.313 | `run3` |
 | run4 | 26 Nov 17:39 | v2 + "barely changed" fix (`V3_ENABLE = False`) | 0.317 | `run4` |
 | run5 | 27 Nov 00:08 | v2, identical to run 2 (Version 3 resubmitted, noise check) | **0.321** | `run5` |
+| run6 | 27 Nov 08:05 | v2 + fix + key probe only | pending | `run6` |
 
 Current best final pick: **run 2's notebook (Version 3): 0.320 and 0.321 on two submissions (runs 2 and 5)**.
 
