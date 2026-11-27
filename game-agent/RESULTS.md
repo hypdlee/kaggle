@@ -19,3 +19,15 @@ Current best final pick: **run 2's notebook (Version 3): 0.320 and 0.321 on two 
 run-to-run noise is about 0.001. Against the run 2 / run 5 average (0.3205): full v3 (run 3, 0.313) is about -0.007,
 likely a small real loss, and the "barely changed" fix alone (run 4, 0.317) about -0.0035, possibly a small loss.
 Next: test each v3 layer alone (runs 6 and 7) and the no-hint variant (run 8).
+
+## Evidence from other public work (27 Nov)
+
+From alex chilton's measured notebook ("GGA 0.326 | Start Step + Qwen + Coach: Measured"):
+- **A faster, smaller model loses:** Gemma 4 26B-A4B scored 0.036 on the board vs 0.091 for the 31B (0.46 s vs
+  0.87 s per reply in his setup). Dropped from our plan.
+- **Reply delay is expensive:** a perfect scripted off_line player scores 0.825 with no delay, 0.259 with 0.4 s,
+  0.118 with 1.25 s. Points to keeping inputs flowing while the model thinks (multi-step replies), not a weaker model.
+- **The start step generalises:** +0.18 on 11 jam games with a small Gemma.
+- Measured null: restart handler, score read from a model-chosen crop, re-aiming clicks on the newest frame.
+
+Next tool: `eval/` scores agent variants offline on 12 unseen-style jam games before they cost a submission.
