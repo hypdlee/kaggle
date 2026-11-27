@@ -55,3 +55,10 @@ than 0.05. Each game is played once per variant, so treat single-game difference
 Checked locally only (stand-in model, stand-in scoring script that loads the real agent file in a subprocess). The
 first Kaggle run is the real test; the smoke check in cell 4 is there to fail fast if the scoring script loads the
 agent differently than expected.
+
+## Runs
+
+| Run | Kaggle notebook | Started | Status |
+|---|---|---|---|
+| eval1 (v1) | juniorak/gga-offline-eval, Version 1 | 27 Nov 2026 | Failed in 11 s: the GPU check looked for `nvidia-smi` only at /usr/bin, which the latest Kaggle image (Python 3.13) doesn't use. Fixed in setup_cell.py: search the PATH, fall back to torch. |
+| eval1b (v2) | juniorak/gga-offline-eval, Version 2 | 27 Nov 2026 | Running: past preflight, Gemma load and smoke check; 3 variants x 12 games, about 3.5 h. |
