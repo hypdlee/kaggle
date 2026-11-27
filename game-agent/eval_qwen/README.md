@@ -26,4 +26,4 @@ seeds is the real noise floor. A change counts only if it beats that spread.
 
 | Run | Version | Started | Status |
 |---|---|---|---|
-| eval3 | 1 | 27 Nov 2026 21:10 | running: the public agent unchanged, 3 seeds, 24 games |
+| eval3 | 1 | 27 Nov 2026 21:10 | running: the public agent unchanged, 3 seeds, 24 games. Model ready at 404 s; smoke passed (roads 864 in 20 s, 21 calls, 0.73 s per call). |
