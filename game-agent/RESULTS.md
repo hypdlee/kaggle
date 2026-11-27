@@ -31,3 +31,7 @@ From alex chilton's measured notebook ("GGA 0.326 | Start Step + Qwen + Coach: M
 - Measured null: restart handler, score read from a model-chosen crop, re-aiming clicks on the newest frame.
 
 Next tool: `eval/` scores agent variants offline on 12 unseen-style jam games before they cost a submission.
+
+## Offline eval 1 (27 Nov 2026)
+
+12 open jam games, 2 min each (see eval/README.md): v2 0.689, v2_probe 0.686, v3_full 0.659. Confirms v3_full hurts and the probe alone is neutral; v2 stays the base.

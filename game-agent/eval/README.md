@@ -61,4 +61,31 @@ agent differently than expected.
 | Run | Kaggle notebook | Started | Status |
 |---|---|---|---|
 | eval1 (v1) | juniorak/gga-offline-eval, Version 1 | 27 Nov 2026 | Failed in 11 s: the GPU check looked for `nvidia-smi` only at /usr/bin, which the latest Kaggle image (Python 3.13) doesn't use. Fixed in setup_cell.py: search the PATH, fall back to torch. |
-| eval1b (v2) | juniorak/gga-offline-eval, Version 2 | 27 Nov 2026 | Running: past preflight, Gemma load and smoke check; 3 variants x 12 games, about 3.5 h. |
+| eval1b (v2) | juniorak/gga-offline-eval, Version 2 | 27 Nov 2026 | Done in 84 min, clean (0 server errors, Gemma about 0.43 s per call). Results below. |
+
+## eval1b results (12 jam games, 2 min each, one run per variant)
+
+| Game | Genre | v2 | v2_probe | v3_full |
+|---|---|---|---|---|
+| roads | Racing | 1.00 | 1.00 | 1.00 |
+| lazer_car | Racing | 0.62 | 0.62 | 0.82 |
+| radius_raid | Shooter | 1.00 | 1.00 | 1.00 |
+| junojs | Shooter | 0.42 | 0.44 | 0.35 |
+| pulse | Action | 1.00 | 1.00 | 1.00 |
+| far_from_ground_control | Action | 0.92 | 1.00 | 0.96 |
+| falling_down | Platformer | 0.00 | 0.00 | 0.00 |
+| boing_kat | Platformer | 0.94 | 0.94 | 0.61 |
+| stay_off_the_line | Arcade | 1.00 | 1.00 | 1.00 |
+| hyperspace | Arcade | 0.11 | 0.11 | 0.00 |
+| terraform | Puzzle | 0.27 | 0.12 | 0.16 |
+| cat_out | Adventure | 1.00 | 1.00 | 1.00 |
+| **Mean** | | **0.689** | **0.686** | **0.659** |
+
+What it says:
+
+- **v3_full is worse** (-0.030; worse on 4 games, better on 1). This agrees with the leaderboard (v3 full about -0.007 public). The score reader and controller arms stay off.
+- **The probe alone is neutral** (-0.003, one game up, one down). Run 6 (probe only) should land near run 2/run 5 (0.320/0.321).
+- **The set is too easy for this agent:** 6 of 12 games sit at 1.00 in every variant, because the reference is a weak random/fixed-input player. Only 6 games (lazer_car, junojs, far_from_ground_control, boing_kat, hyperspace, terraform) separate the variants, and falling_down is 0 everywhere.
+- **Noise is not measured yet:** one run per variant. Differences under about 0.03 on the mean, or one game flipping, should not be trusted.
+
+Next eval: drop the 6 saturated games, add harder ones from the 25 scored games, and play v2 twice to measure run-to-run noise.
