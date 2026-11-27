@@ -3,7 +3,7 @@
 **Submitted:** 27 Nov 2026 about 08:05 Malta time. Kaggle notebook juniorak/gga-public-solver, version 8, named
 "run6: probe only (V3 on, score+arms off)".
 
-**Result:** _pending (about 6 h after submission)._
+**Result:** 0.311 public. That is -0.006 vs run 4 (0.317, the same fix with v3 off), so the probe's own effect is slightly negative; offline eval1 also had it as neutral (-0.003). Verdict: keep the probe off.
 
 ## What changed vs run 3
 

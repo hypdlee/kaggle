@@ -11,7 +11,7 @@ games, so differences between them come from the unseen games only.
 | run3 | 26 Nov | v3 (v2 + fix + probe + genre arms + score learning) | 0.313 | `run3` |
 | run4 | 26 Nov 17:39 | v2 + "barely changed" fix (`V3_ENABLE = False`) | 0.317 | `run4` |
 | run5 | 27 Nov 00:08 | v2, identical to run 2 (Version 3 resubmitted, noise check) | **0.321** | `run5` |
-| run6 | 27 Nov 08:05 | v2 + fix + key probe only | pending | `run6` |
+| run6 | 27 Nov 08:05 | v2 + fix + key probe only | 0.311 | `run6` |
 
 Current best final pick: **run 2's notebook (Version 3): 0.320 and 0.321 on two submissions (runs 2 and 5)**.
 
@@ -35,3 +35,9 @@ Next tool: `eval/` scores agent variants offline on 12 unseen-style jam games be
 ## Offline eval 1 (27 Nov 2026)
 
 12 open jam games, 2 min each (see eval/README.md): v2 0.689, v2_probe 0.686, v3_full 0.659. Confirms v3_full hurts and the probe alone is neutral; v2 stays the base.
+
+## Run 6 verdict (27 Nov 2026)
+
+The key probe alone scored 0.311: -0.006 vs run 4 (same fix, v3 off) and about -0.01 vs run 2/run 5 (0.320/0.321).
+Offline eval1 had it at -0.003 (neutral). Both point the same way, so the probe stays off. The best submission is still
+run 2's notebook (Version 3), 0.320/0.321.
