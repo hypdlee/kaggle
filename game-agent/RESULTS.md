@@ -47,3 +47,5 @@ run 2's notebook (Version 3), 0.320/0.321.
 19 hard jam games: v2 0.552, v2_rep 0.617 (noise is about 0.06), v2_img512 0.673, v2_noquiet 0.614. 512 px frames
 gain on four stable puzzle/arcade/racing games and lose a little on two shooters: the first candidate worth a
 submission. The quiet hint does nothing.
+
+| run9 | 27 Nov 14:55 | run 2 notebook + IMAGE_SIDE 512 (solvers from own notebook output) | pending | `run9` |

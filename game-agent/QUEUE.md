@@ -20,7 +20,7 @@ of 0.003 or more as a signal worth acting on. Runs 6 and 7 keep the "barely chan
 | run6 | done: 0.311 | none | `V3_ENABLE = True`, `PROBE_ENABLE = True`, `SCORE_ENABLE = False`, `CONTROLLERS_ENABLE = False` | Does the key probe alone help? |
 | run7 | skipped: offline eval1 showed v3 layers hurt (v3_full -0.030); not worth a submission | `V3_ENABLE = True`, `PROBE_ENABLE = False`, `SCORE_ENABLE = True`, `CONTROLLERS_ENABLE = False` | Do score reading and the bold hint help (no controller arms)? |
 | run8 | dropped: eval2 showed the quiet hint makes no difference (v2_noquiet = v2_rep on 17 of 19 games) | `V3_ENABLE = False`, `QUIET_HINT_S = 99999.0` | Is any "barely changed" hint better than none? |
-| run9 | todo (next) | run 2's notebook (Version 3) with one change in cell 2: `IMAGE_SIDE = 512` (was 768) | the best-scoring settings among runs 2 to 8, combined (each layer on only if its own run beat run 2 by at least 0.005) | Best combination |
+| run9 | submitted 27 Nov 14:55 (Version 9) | run 2's notebook (Version 3) with one change in cell 2: `IMAGE_SIDE = 512` (was 768) | the best-scoring settings among runs 2 to 8, combined (each layer on only if its own run beat run 2 by at least 0.005) | Best combination |
 
 **27 Nov update:** new ideas are now screened on the offline eval first (game-agent/eval). The scheduled task should
 not submit run7, run8 or run9 until eval2 results are recorded and a row is set back to `todo`.
