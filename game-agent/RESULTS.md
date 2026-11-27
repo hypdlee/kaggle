@@ -41,3 +41,9 @@ Next tool: `eval/` scores agent variants offline on 12 unseen-style jam games be
 The key probe alone scored 0.311: -0.006 vs run 4 (same fix, v3 off) and about -0.01 vs run 2/run 5 (0.320/0.321).
 Offline eval1 had it at -0.003 (neutral). Both point the same way, so the probe stays off. The best submission is still
 run 2's notebook (Version 3), 0.320/0.321.
+
+## Offline eval 2 (27 Nov 2026)
+
+19 hard jam games: v2 0.552, v2_rep 0.617 (noise is about 0.06), v2_img512 0.673, v2_noquiet 0.614. 512 px frames
+gain on four stable puzzle/arcade/racing games and lose a little on two shooters: the first candidate worth a
+submission. The quiet hint does nothing.
