@@ -26,4 +26,51 @@ seeds is the real noise floor. A change counts only if it beats that spread.
 
 | Run | Version | Started | Status |
 |---|---|---|---|
-| eval3 | 1 | 27 Nov 2026 21:10 | running: the public agent unchanged, 3 seeds, 24 games. Model ready at 404 s; smoke passed (roads 864 in 20 s, 21 calls, 0.73 s per call). |
+| eval3 | 1 | 27 Nov 2026 21:10 | done in 2.9 h, clean: 72 games all ok, about 3,770 model calls per run, 0 errors, 0.60 s per call |
+
+## eval3 results: the public Qwen agent, 3 seeds, 24 games, 2 min each
+
+| Game | Genre | s1 | s2 | s3 | Qwen mean | Gemma v2 mean (eval2, 3 runs) |
+|---|---|---|---|---|---|---|
+| far_from_ground_control | Action | 1.00 | 1.00 | 1.00 | 1.00 | 0.79 |
+| gauntlet_13c | Action | 1.00 | 1.00 | 0.50 | 0.83 | 1.00 |
+| pulse | Action | 0.75 | 1.00 | 1.00 | 0.92 | (saturated) |
+| cat_out | Adventure | 1.00 | 1.00 | 1.00 | 1.00 | (saturated) |
+| bridge_the_gap | Arcade | 0.33 | 0.33 | 0.33 | 0.33 | 0.33 |
+| dive_and_pick | Arcade | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| hyperspace | Arcade | 0.00 | 0.44 | 0.00 | 0.15 | 0.11 |
+| stay_off_the_line | Arcade | 1.00 | 1.00 | 1.00 | 1.00 | (saturated) |
+| backspace_figadore | Platformer | 0.00 | 0.00 | 0.50 | 0.17 | 1.00 |
+| boing_kat | Platformer | 1.00 | 1.00 | 1.00 | 1.00 | 0.94 |
+| falling_down | Platformer | 0.86 | 0.00 | 0.00 | 0.29 | 0.00 |
+| glitched_15 | Puzzle | 0.75 | 0.25 | 0.25 | 0.42 | 0.25 |
+| terraform | Puzzle | 0.25 | 0.00 | 0.08 | 0.11 | 0.17 |
+| lazer_car | Racing | 0.39 | 0.50 | 0.84 | 0.58 | 0.62 |
+| lovely_drive | Racing | 0.86 | 0.35 | 1.00 | 0.74 | 0.45 |
+| rainbow_dash | Racing | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| roads | Racing | 1.00 | 1.00 | 1.00 | 1.00 | (saturated) |
+| junojs | Shooter | 0.88 | 0.35 | 0.97 | 0.73 | 0.38 |
+| radius_raid | Shooter | 1.00 | 1.00 | 1.00 | 1.00 | (saturated) |
+| reverse_ground_battle | Shooter | 0.63 | 0.37 | 0.63 | 0.54 | 0.68 |
+| sopwith_back | Shooter | 0.00 | 0.36 | 0.36 | 0.24 | 0.43 |
+| starship_toggle | Shooter | 0.82 | 0.88 | 0.74 | 0.81 | 0.43 |
+| super_section | Shooter | 0.00 | 1.00 | 1.00 | 0.67 | 0.96 |
+| captain_katamov | Strategy | 0.03 | 0.41 | 1.00 | 0.48 | 0.76 |
+| **Mean, 24 games** | | **0.649** | **0.635** | **0.717** | **0.667 (sd 0.044)** | |
+| **Mean, 19 hard games** | | 0.568 | 0.539 | 0.642 | **0.583 (sd 0.053)** | **0.594 (sd 0.037)** |
+
+norm3 (capped at 3x the reference): 0.310, 0.367, 0.377, mean 0.352 (sd 0.036).
+
+What it says:
+
+- **Real noise is large.** One run's mean moves by about 0.045 (sd) between seeds; the three seeds span 0.635 to 0.717.
+  Comparing one run of A with one run of B, a gap under about 0.12 means nothing; with 3 seeds each, under about 0.07.
+- **On the 19 hard games, the Qwen agent is not better than our Gemma agent** (0.583 vs 0.594, inside the noise).
+  On the leaderboard the Qwen lineage sits about 0.01 to 0.02 above our Gemma runs, also within noise. A faster model
+  alone is not what separates the top of the leaderboard.
+- **The two agents fail on different games.** Gemma clears backspace_figadore (1.00 vs 0.17) and holds super_section
+  and sopwith_back; Qwen is better on starship_toggle, junojs, lovely_drive and falling_down.
+- **Both are stuck on the same few games:** bridge_the_gap (0.33 in all six runs: same raw score, the mechanic is
+  never found), hyperspace, terraform. These look like systematic failures worth reading logs for.
+- **All-or-nothing games dominate the noise:** super_section, captain_katamov, falling_down, backspace_figadore swing
+  between 0 and 1 across seeds.

@@ -61,3 +61,10 @@ Changes to the eval before trusting it again: give each baseline repeat a small 
 different start delay per game) so repeats differ the way a real change does, and run 3 such repeats to get the
 actual spread.
 | run10 | 27 Nov 21:25 | fork of public GGA Agent 0.339+ (Qwen3.8-Flash-Next) | pending | `run10` |
+
+## Offline eval 3 (28 Nov 2026): Qwen agent, 3 seeds
+
+Public Qwen agent on 24 jam games: 0.649, 0.635, 0.717 (mean 0.667, sd 0.044). On the 19 hard games it scores 0.583,
+level with our Gemma agent's 0.594: the model swap alone is not a step change. Real single-run noise is about 0.045 sd,
+so only large effects (0.07+ with 3 seeds each) can be detected offline. Next: per-game logs of the games both agents
+fail, to find systematic failures.
