@@ -1,0 +1,57 @@
+# Offline evaluation on unseen-style games
+
+## Why
+
+Every Kaggle submission takes about 6 hours, and the public score mixes 4 sample games (played by the public
+scripted solvers) with 12 unseen games. Changes to the unseen-game agent show up as a few thousandths. This notebook
+scores agent variants on games none of our code was written for, before any of them costs a submission.
+
+## What it uses
+
+- **Games:** the public dataset **GGA Open Jam Games Test Set** by alex chilton: 54 open-source js13k jam games
+  (MIT for 49 of them), each with a score reader, plus a scoring script that plays an agent file through the
+  competition's own harness. 25 games are scored and non-trivial; the default set here is 12 of them, about 2 per
+  genre (Racing, Shooter, Action, Platformer, Arcade, Puzzle, Adventure). `off_line` is left out because it is also a
+  sample game.
+- **Model:** Gemma 4 31B, loaded once in the notebook. The scoring script plays each game in its own process, so
+  `agent_remote.py` sends Gemma calls to a small local server (`gemma_server.py`) instead of loading the 62 GB model
+  per game. The server answers one request at a time, so each game sees the reply latency it would see in the
+  competition.
+- **Agent:** the exact v2 and v3 cells from the submission notebook (`run3/`), with settings passed per variant
+  through the environment (`GGA_FLAGS`).
+
+## Files
+
+| File | What |
+| --- | --- |
+| `gga_offline_eval.ipynb` | the Kaggle notebook (setup, agent files, server, smoke check, variant loop, report) |
+| `setup_cell.py` | preflight checks, copies harness and games to a writable folder, installs Chromium, loads Gemma |
+| `agent_remote.py` | agent file for the scoring script: v2 + v3 cells, Gemma calls over HTTP, settings from `GGA_FLAGS` |
+| `gemma_server.py` | the local Gemma server |
+| `smoke_cell.py` | plays one game for 20 s and stops the notebook if the agent never reaches Gemma |
+| `run_cell.py` | runs each variant on the game set, saves `eval_results.csv` after each variant |
+| `report_cell.py` | per-game, per-genre and mean tables, and each variant against the first one |
+| `tests/test_server_and_agent.py` | local test with a stand-in model: settings applied, calls served, fallback when the server is down |
+
+## How to run on Kaggle
+
+1. Create a new notebook and import `gga_offline_eval.ipynb` (File > Import Notebook).
+2. Inputs: the competition data; Models > Gemma 4 > Other > `gemma-4-31b-it-qat-w4a16-ct` > V2;
+   Datasets > "GGA Open Jam Games Test Set". Accelerator RTX Pro 6000, internet off.
+3. Save & Run All. About 1 h per variant; the default 3 variants (`v2`, `v2_probe`, `v3_full`) take about 3.5 h.
+   Results appear in the log and in the output files `eval_results.csv` and `eval_results.md`.
+
+Edit `VARIANTS` in cell 5 to test other settings; `GAME_SET = 'all'` plays every scored non-trivial game.
+
+## How to read it
+
+Normalised as the host does, `(raw - idle) / (reference - idle)` clipped to [0, 1], but against the dataset's weak
+reference (random or fixed input over 2 min of game time), not a human. Compare variants with each other. The report
+prints each variant's mean difference from the first variant and on how many games it is better or worse by more
+than 0.05. Each game is played once per variant, so treat single-game differences as noisy and look at the counts.
+
+## Not tested yet
+
+Checked locally only (stand-in model, stand-in scoring script that loads the real agent file in a subprocess). The
+first Kaggle run is the real test; the smoke check in cell 4 is there to fail fast if the scoring script loads the
+agent differently than expected.
