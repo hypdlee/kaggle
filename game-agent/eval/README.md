@@ -62,6 +62,7 @@ agent differently than expected.
 |---|---|---|---|
 | eval1 (v1) | juniorak/gga-offline-eval, Version 1 | 27 Nov 2026 | Failed in 11 s: the GPU check looked for `nvidia-smi` only at /usr/bin, which the latest Kaggle image (Python 3.13) doesn't use. Fixed in setup_cell.py: search the PATH, fall back to torch. |
 | eval1b (v2) | juniorak/gga-offline-eval, Version 2 | 27 Nov 2026 | Done in 84 min, clean (0 server errors, Gemma about 0.43 s per call). Results below. |
+| eval2 | juniorak/gga-offline-eval, Version 3 | 27 Nov 2026 | Running: 20 hard games (all scored minus the 5 saturated); v2, v2_rep (noise), v2_img512, v2_noquiet; about 3 h. |
 
 ## eval1b results (12 jam games, 2 min each, one run per variant)
 
