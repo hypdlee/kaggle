@@ -7,22 +7,28 @@ import pandas as pd
 
 # ---- what to run ----
 GAME_SETS = {
-    # 12 non-trivial scored games, about 2 per genre (Racing, Shooter, Action, Platformer, Arcade, Puzzle, Adventure)
+    # eval1: 12 non-trivial scored games, about 2 per genre
     'quick': ['roads', 'lazer_car', 'radius_raid', 'junojs', 'pulse', 'far_from_ground_control',
               'falling_down', 'boing_kat', 'stay_off_the_line', 'hyperspace', 'terraform', 'cat_out'],
 }
-GAME_SET = 'quick'                 # 'quick' (12 games, about 1 h per variant) or 'all' (every non-trivial scored game)
+# These scored 1.00 for every variant in eval1 (the reference player is weak), so they cannot tell variants apart.
+SATURATED = {'roads', 'radius_raid', 'pulse', 'stay_off_the_line', 'cat_out'}
+GAME_SET = 'hard'                  # 'quick' (eval1's 12), 'all' (every non-trivial scored game), 'hard' (all minus SATURATED)
 MINUTES = 2.0                      # game time per game (the competition plays 10)
 TIME_BUDGET_H = 8.3                # stop starting new variants after this much notebook time (the limit is 9 h)
 VARIANTS = {                       # name -> settings for the agent (see cell 2c of the submission notebook)
     'v2': 'V3_ENABLE=0',
-    'v2_probe': 'V3_ENABLE=1,PROBE_ENABLE=1,SCORE_ENABLE=0,CONTROLLERS_ENABLE=0',
-    'v3_full': 'V3_ENABLE=1,PROBE_ENABLE=1,SCORE_ENABLE=1,CONTROLLERS_ENABLE=1',
+    'v2_rep': 'V3_ENABLE=0',                               # identical rerun: measures run-to-run noise
+    'v2_img512': 'V3_ENABLE=0,IMAGE_SIDE=512',             # smaller frame: faster Gemma replies?
+    'v2_noquiet': 'V3_ENABLE=0,QUIET_HINT_S=99999.0',      # the "screen is quiet" hint never fires
 }
 
 meta = json.loads((WORK / 'data/extra_games/games_extra.json').read_text())['games']
+scored = [g for g, v in meta.items() if v.get('scoring') and not v.get('trivial') and g != 'off_line']
 if GAME_SET == 'all':
-    run_games = [g for g, v in meta.items() if v.get('scoring') and not v.get('trivial') and g != 'off_line']
+    run_games = scored
+elif GAME_SET == 'hard':
+    run_games = [g for g in scored if g not in SATURATED]
 else:
     run_games = [g for g in GAME_SETS[GAME_SET] if g in meta]
 print(f'{len(run_games)} games x {len(VARIANTS)} variants, {MINUTES} min each:', ', '.join(run_games))
