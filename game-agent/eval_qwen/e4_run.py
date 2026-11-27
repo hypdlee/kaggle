@@ -31,7 +31,8 @@ def run_variant(name, flags, seed):
     log = f'/tmp/gga_qwen/calls_{name}.txt'
     if os.path.exists(log):
         os.remove(log)
-    env = dict(EVAL_ENV, GGA_FLAGS=flags, GGA_JITTER_SEED=seed, GGA_CALL_LOG=log)
+    env = dict(EVAL_ENV, GGA_FLAGS=flags, GGA_JITTER_SEED=seed, GGA_CALL_LOG=log,
+               GGA_TRACE_DIR=f'/kaggle/working/traces/{name}')
     t0 = time.time()
     cmd = [sys.executable, '-u', 'tools/extra_games_score.py', '--agent', '/tmp/gga_qwen/agent_qwen_remote.py',
            '--jobs', '1', '--games', ','.join(run_games), '--minutes', str(MINUTES), '--tag', name]
@@ -61,8 +62,37 @@ for name, (flags, seed) in VARIANTS.items():
     results += run_variant(name, flags, seed)
     pd.DataFrame(results).to_csv('/kaggle/working/eval_results.csv', index=False)
 
-# Keep every game's log (and anything else the scoring script wrote) for reading after the run.
-import shutil, tarfile
-with tarfile.open('/kaggle/working/game_logs.tar.gz', 'w:gz') as tar:
-    tar.add(WORK / 'logs', arcname='logs')
-print('Saved /kaggle/working/game_logs.tar.gz', round(os.path.getsize('/kaggle/working/game_logs.tar.gz') / 1e6, 1), 'MB')
+# ---- per-game digest of the traces: what the agent did and what the model said ----
+from collections import Counter
+
+
+def digest(name):
+    files = sorted(Path(f'/kaggle/working/traces/{name}').glob('*.jsonl'))
+    print(f'\n######## traces for {name}: {len(files)} files for {len(run_games)} games (in play order)')
+    for game, f in zip(run_games, files):
+        recs = [json.loads(line) for line in open(f) if line.strip()]
+        brief = next((r for r in recs if r['k'] == 'brief'), {})
+        steps = [r for r in recs if r['k'] == 'step']
+        models = [r for r in recs if r['k'] == 'model']
+        row = next((r for r in results if r['variant'] == name and r['game'] == game), {})
+        print(f'\n=== {game} | raw {row.get("raw")} norm {row.get("norm")} | {len(steps)} steps, {len(models)} model calls')
+        print('brief:', brief.get('desc', '')[:220], '| controls:', brief.get('controls', '')[:150])
+        print('tools:', dict(Counter(r['tool'] for r in steps)))
+        refused = [r for r in steps if r.get('ok') is False]
+        if refused:
+            print(f'refused {len(refused)}:', dict(Counter(r.get('err', '')[:60] for r in refused).most_common(4)))
+        print('top inputs:', [f'{n}x {p[:60]}' for p, n in Counter(f"{r['tool']} {r['p']}" for r in steps
+                                                                        if r['tool'] != 'skip').most_common(6)])
+        print('model modes:', dict(Counter(r.get('mode', '') for r in models)),
+              'mean s', round(sum(r['s'] for r in models) / max(len(models), 1), 2))
+        for r in [m for m in models if m.get('mode') != 'line'][:2]:
+            print('  plan:', r['out'][:200].replace('\n', ' / '))
+        for r in [m for m in models if m.get('mode') == 'line'][:5]:
+            print('  act :', r['out'][:160])
+        for r in [m for m in models if m.get('mode') == 'line'][-3:]:
+            print('  act (late):', r['out'][:160])
+
+
+for name in VARIANTS:
+    if any(r['variant'] == name for r in results):
+        digest(name)

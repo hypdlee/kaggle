@@ -74,3 +74,13 @@ What it says:
   never found), hyperspace, terraform. These look like systematic failures worth reading logs for.
 - **All-or-nothing games dominate the noise:** super_section, captain_katamov, falling_down, backspace_figadore swing
   between 0 and 1 across seeds.
+| eval4 | 2 | 28 Nov 2026 00:05 | done: 8 weakest games, 1 seed, mean 0.150 (bridge 0, hyperspace 0, terraform 0.11, backspace 0, sopwith 0, glitched 0.25, falling 0, super_section 0.85). **Model ready only at 1,599 s.** The saved logs hold only final scores, so no behaviour to read. |
+| eval5 | 3 | 28 Nov 2026 01:00 | running: same 8 games with step and model-reply traces, digest printed in the log |
+
+## Finding: model start-up time varies from 7 to 27 minutes
+
+Flash-Next was ready at 404 s (eval3), 751 s (run10's notebook) and 1,599 s (eval4). Nearly all of it is reading about
+185 GB of weights from /kaggle/input, whose speed varies between machines (585 MB/s vs 275 MB/s and slower). The
+notebook starts the competition server at 13 min whether or not the model is ready; until it is, the agent only plays
+scripted probes. A slow machine in the rerun therefore costs the first game or two, and this is a likely cause of part
+of the spread in the public lineage's scores (0.330 to 0.339 for the same code).

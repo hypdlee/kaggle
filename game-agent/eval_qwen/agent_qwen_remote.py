@@ -6,6 +6,8 @@
 #   GGA_FLAGS        e.g. "START_PATIENCE_S=4.0" (module-level names only; unknown names are ignored)
 #   GGA_JITTER_SEED  if set, each game starts with a seeded random wait of 0-1 s, so repeats take different paths
 #   GGA_CALL_LOG     file that gets one line per model call: "<seconds> <ok|err>"
+#   GGA_TRACE_DIR    if set, each game writes <dir>/<start time>_<pid>.jsonl: its brief, every step's action, and
+#                    every model reply (first 200 characters), for reading why a game fails
 import hashlib, os, sys, time, urllib.request
 
 _DIR = os.environ.get('GGA_AGENT_DIR', '/tmp/gga_qwen')
@@ -65,23 +67,47 @@ for _name in ('cell09.py', 'cell12.py', 'cell18.py', 'cell30.py'):
 APPLIED_FLAGS = {k: v for k, v in _FLAGS.items() if k in globals()}
 
 # ---- one line per model call, for the notebook's call counts and latency ----
+import json as _json
+
+_TRACE_DIR = os.environ.get('GGA_TRACE_DIR')
+_TRACE_FILE = None
+
+
+def _trace(rec):
+    global _TRACE_FILE
+    if not _TRACE_DIR:
+        return
+    try:
+        if _TRACE_FILE is None:
+            os.makedirs(_TRACE_DIR, exist_ok=True)
+            _TRACE_FILE = os.path.join(_TRACE_DIR, f'{time.time():.3f}_{os.getpid()}.jsonl')
+        with open(_TRACE_FILE, 'a') as f:
+            f.write(_json.dumps(rec, default=str)[:600] + '\n')
+    except Exception:
+        pass
+
+
 _CALL_LOG = os.environ.get('GGA_CALL_LOG')
-if _CALL_LOG:
+if _CALL_LOG or _TRACE_DIR:
     _orig_generate = FlashNextBackend.generate
 
     def _logged_generate(self, *args, **kwargs):
         t0 = time.time()
         ok = 'err'
+        out = None
         try:
             out = _orig_generate(self, *args, **kwargs)
             ok = 'ok'
             return out
         finally:
-            try:
-                with open(_CALL_LOG, 'a') as f:
-                    f.write(f'{time.time() - t0:.3f} {ok}\n')
-            except OSError:
-                pass
+            if _CALL_LOG:
+                try:
+                    with open(_CALL_LOG, 'a') as f:
+                        f.write(f'{time.time() - t0:.3f} {ok}\n')
+                except OSError:
+                    pass
+            mode = kwargs.get('mode', args[5] if len(args) > 5 else '')
+            _trace({'k': 'model', 'mode': mode, 's': round(time.time() - t0, 2), 'ok': ok, 'out': (out or '')[:200]})
 
     FlashNextBackend.generate = _logged_generate
 
@@ -107,4 +133,16 @@ class Agent(_RoutedAgent):
             self._jit_last = elapsed
             if elapsed < self._jit_until:
                 return Action('skip')
-        return super().step(obs, tools)
+        action = super().step(obs, tools)
+        if _TRACE_DIR:
+            info = getattr(obs, 'info', None) or {}
+            if not getattr(self, '_traced_brief', False):
+                self._traced_brief = True
+                _trace({'k': 'brief', 'desc': str(info.get('description', ''))[:300],
+                        'controls': str(info.get('controls', ''))[:200]})
+            last = getattr(obs, 'last_action', None) or {}
+            _trace({'k': 'step', 't': round(float(getattr(obs, 'elapsed_s', 0.0) or 0.0), 2),
+                    'tool': getattr(action, 'tool', '?'), 'p': str(getattr(action, 'params', ''))[:120],
+                    'ok': last.get('ok', True) if isinstance(last, dict) else True,
+                    'err': str(last.get('error', ''))[:80] if isinstance(last, dict) else ''})
+        return action
