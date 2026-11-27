@@ -19,4 +19,12 @@ about 0.001, so a gap of 0.005 or more is a real effect.
 
 **Kaggle version:** juniorak/gga-public-solver Version 9, "run9: run2 + IMAGE_SIDE 512".
 
-**Result:** _pending._
+**Result:** 0.319 public, a tie with run 2/run 5 (0.320/0.321). The offline +0.08 did not carry over.
+
+**Why the offline result misled:** Gemma decodes greedily, so an identical rerun sees almost the same frames and
+makes almost the same moves. That is why v2, v2_rep and v2_noquiet agreed exactly on many games, and why the
+leaderboard reran run 2 at 0.320 vs 0.321. Those games looked stable, but only against an exact repeat. Any change to
+the input (here, the frame size) sends play down a different path, which works like a fresh random draw on the
+all-or-nothing games. So "the 768 px runs agree" never measured noise against a perturbed run, and the four 512 px
+wins were most likely luck. The same applies to the leaderboard's 0.001: the true run-to-run spread under any change
+is probably closer to the 0.311 to 0.321 range seen across runs 2, 4, 5, 6 and 9.
