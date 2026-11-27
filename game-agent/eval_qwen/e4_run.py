@@ -9,11 +9,14 @@ MINUTES = 2.0                      # game time per game (the competition plays 1
 TIME_BUDGET_H = 8.0                # stop starting new variants after this much notebook time
 VARIANTS = {                       # name -> (GGA_FLAGS, GGA_JITTER_SEED)
     'qwen_s1': ('', '1'),
-    'qwen_s2': ('', '2'),
-    'qwen_s3': ('', '3'),
 }
+# eval4 (diagnostic): only the games the agent fails in most seeds of eval3; None = every non-trivial scored game
+ONLY_GAMES = ['bridge_the_gap', 'hyperspace', 'terraform', 'backspace_figadore', 'sopwith_back', 'glitched_15',
+              'falling_down', 'super_section']
 meta = json.loads((WORK / 'data/extra_games/games_extra.json').read_text())['games']
 run_games = [g for g, v in meta.items() if v.get('scoring') and not v.get('trivial') and g != 'off_line']
+if ONLY_GAMES:
+    run_games = [g for g in ONLY_GAMES if g in run_games]
 print(f'{len(run_games)} games x {len(VARIANTS)} variants, {MINUTES} min each:', ', '.join(run_games))
 
 
@@ -57,3 +60,9 @@ for name, (flags, seed) in VARIANTS.items():
         break
     results += run_variant(name, flags, seed)
     pd.DataFrame(results).to_csv('/kaggle/working/eval_results.csv', index=False)
+
+# Keep every game's log (and anything else the scoring script wrote) for reading after the run.
+import shutil, tarfile
+with tarfile.open('/kaggle/working/game_logs.tar.gz', 'w:gz') as tar:
+    tar.add(WORK / 'logs', arcname='logs')
+print('Saved /kaggle/working/game_logs.tar.gz', round(os.path.getsize('/kaggle/working/game_logs.tar.gz') / 1e6, 1), 'MB')
