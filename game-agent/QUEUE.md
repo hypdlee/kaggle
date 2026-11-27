@@ -9,12 +9,14 @@ Only the settings named in a row change. Every other setting stays as run 3 ship
 `QUIET_HINT_S = 6.0` (cell 2), `RUN_V3_SMOKE = True` (cell 3b).
 
 Baseline to beat: **run 2 = 0.320** (same solvers, so any change comes from the 12 unseen games).
-Scores move about 0.001 to 0.01 between runs of the same notebook, so treat gaps under 0.01 as ties.
+Noise check (run 5): the identical notebook scored 0.321 vs 0.320, so run-to-run noise is about 0.001 here. Treat gaps
+of 0.003 or more as a signal worth acting on. Runs 6 and 7 keep the "barely changed" fix, so compare them with run 4
+(0.317, same fix, v3 off) as well as with run 2.
 
 | Run | Status | Condition | Settings (all others as listed above) | Question it answers |
 | --- | --- | --- | --- | --- |
 | run4 | done: 0.317 | none | `V3_ENABLE = False` | Does the "barely changed" fix alone hold 0.320? (tie) |
-| run5 | submitted 27 Nov 00:08 | none | **No new version.** In the Submit dialog pick notebook version "Version 3" (run 2's version, 0.320) unchanged | How big is the run-to-run noise? If the rerun lands more than 0.01 from 0.320, single submissions cannot rank the flag tests below |
+| run5 | done: 0.321 | none | **No new version.** In the Submit dialog pick notebook version "Version 3" (run 2's version, 0.320) unchanged | How big is the run-to-run noise? If the rerun lands more than 0.01 from 0.320, single submissions cannot rank the flag tests below |
 | run6 | todo | none | `V3_ENABLE = True`, `PROBE_ENABLE = True`, `SCORE_ENABLE = False`, `CONTROLLERS_ENABLE = False` | Does the key probe alone help? |
 | run7 | todo | none | `V3_ENABLE = True`, `PROBE_ENABLE = False`, `SCORE_ENABLE = True`, `CONTROLLERS_ENABLE = False` | Do score reading and the bold hint help (no controller arms)? |
 | run8 | todo | none | `V3_ENABLE = False`, `QUIET_HINT_S = 99999.0` | Is any "barely changed" hint better than none? |

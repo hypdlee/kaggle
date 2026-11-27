@@ -4,7 +4,12 @@
 juniorak/gga-public-solver (run 2, which scored 0.320) was resubmitted unchanged, with the description
 "run5: noise check, resubmit of Version 3 (run2, 0.320) unchanged. Measures run-to-run variation."
 
-**Result:** _pending (about 6 h after submission)._
+**Result (27 Nov 2026): public score 0.321**, against 0.320 for the same notebook in run 2.
+
+The identical notebook moved by only 0.001, so run-to-run noise is small here (one pair, so treat it as a rough
+estimate, not a bound). That makes the earlier drops worth taking seriously: run 3 (full v3) at 0.313 is about 0.007
+below the run 2 / run 5 average of 0.3205, likely a small real loss; run 4 (the "barely changed" fix only) at 0.317 is
+about 0.0035 below, possibly a small loss from the fix. Single-flag tests are worth continuing.
 
 ## Why
 

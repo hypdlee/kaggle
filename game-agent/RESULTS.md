@@ -10,12 +10,11 @@ games, so differences between them come from the unseen games only.
 | run2 | 25 Nov | v2 | **0.320** | `run2` |
 | run3 | 26 Nov | v3 (v2 + fix + probe + genre arms + score learning) | 0.313 | `run3` |
 | run4 | 26 Nov 17:39 | v2 + "barely changed" fix (`V3_ENABLE = False`) | 0.317 | `run4` |
-| run5 | 27 Nov 00:08 | v2, identical to run 2 (Version 3 resubmitted, noise check) | pending | `run5` |
+| run5 | 27 Nov 00:08 | v2, identical to run 2 (Version 3 resubmitted, noise check) | **0.321** | `run5` |
 
-Current best final pick: **run 2 (0.320)**.
+Current best final pick: **run 2's notebook (Version 3): 0.320 and 0.321 on two submissions (runs 2 and 5)**.
 
-**Reading runs 2 to 4:** 0.320, 0.313 and 0.317 are all within 0.007, inside the host's stated run-to-run noise
-(0.001 to 0.01). Neither the "barely changed" fix nor the v3 layers moved the unseen-game score measurably. Before
-spending more submissions on single-flag tests, run 5 resubmits run 2 unchanged to measure the noise directly.
-
-Estimated unseen-game strength of v2: about 0.15 (range 0.09 to 0.18), from runs 1 and 2 (see `run2/README.md`).
+**Reading runs 2 to 5:** the noise check (run 5) resubmitted run 2 unchanged and scored 0.321 vs 0.320, so
+run-to-run noise is about 0.001. Against the run 2 / run 5 average (0.3205): full v3 (run 3, 0.313) is about -0.007,
+likely a small real loss, and the "barely changed" fix alone (run 4, 0.317) about -0.0035, possibly a small loss.
+Next: test each v3 layer alone (runs 6 and 7) and the no-hint variant (run 8).
