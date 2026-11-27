@@ -48,4 +48,15 @@ run 2's notebook (Version 3), 0.320/0.321.
 gain on four stable puzzle/arcade/racing games and lose a little on two shooters: the first candidate worth a
 submission. The quiet hint does nothing.
 
-| run9 | 27 Nov 14:55 | run 2 notebook + IMAGE_SIDE 512 (solvers from own notebook output) | pending | `run9` |
+| run9 | 27 Nov 14:55 | run 2 notebook + IMAGE_SIDE 512 (solvers from own notebook output) | 0.319 | `run9` |
+
+## Run 9 verdict and a lesson about noise (27 Nov 2026)
+
+512 px frames scored 0.319, a tie with run 2 (0.320/0.321), so the offline +0.08 was not real. Greedy decoding
+makes identical reruns near-copies of each other, so repeating a run exactly underestimates noise both offline and on
+the leaderboard. Any setting change is effectively a new random draw. Runs 2, 4, 5, 6 and 9 (0.311 to 0.321) are
+probably all the same agent within noise. Small setting tweaks are not where the next gain is.
+
+Changes to the eval before trusting it again: give each baseline repeat a small random perturbation (for example a
+different start delay per game) so repeats differ the way a real change does, and run 3 such repeats to get the
+actual spread.
