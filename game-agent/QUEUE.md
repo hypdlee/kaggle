@@ -37,3 +37,4 @@ run9 question: do 512 px frames help on the leaderboard too? Offline eval2 had t
 
 | run10 | done: 0.324 | fork of public GGA Agent 0.339+ (Qwen3.8-Flash-Next), unchanged | New base: confirm about 0.33 to 0.34 on our account |
 | run11 | done **0.333** (28 Nov, about 8 h to score) | run10 + repeat breaker (cell 12b) | offline eval6 +0.044 over run10's agent; LB +0.009 over run10 |
+| run12 | submitted 28 Nov 18:55 | fork of public GGA Agent 0.360+ (v2 stack), unchanged | public runs of it: 0.351 / 0.360 |

@@ -13,4 +13,4 @@ is 0.351 for ozertuu's run (kozykappa's run of the same stack: 0.360), against o
 
 | Eval | Version | Started | Result |
 |---|---|---|---|
-| eval11 | 9 | 28 Nov 2026 19:10 | running |
+| eval11 | 9 | 28 Nov 2026 18:25 | running (model ready 685 s, smoke 0.69, 24 games x 6 variants started) |
