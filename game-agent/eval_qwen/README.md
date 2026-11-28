@@ -167,7 +167,7 @@ logic uses the small dots now. Still 0 there.
 Next idea: the two agents are complementary per game, and the competition plays each game for 10 minutes, long
 enough to try both. Let each game run the policy and the plain agent in turns and keep whichever raises the score
 faster (arbitration on the score the agent already reads every few seconds).
-| eval9 | 7 | 28 Nov 2026 07:35 | running: arbitration (policy + plain agent with repeat breaker, switched by measured score gain), 24 games, seeds 1-3; compare with eval6 |
+| eval9 | 7 | 28 Nov 2026 07:10 | running (model ready 391 s, smoke 0.96, 24 games x 3 variants started): arbitration (policy + plain agent with repeat breaker, switched by measured score gain), 24 games, seeds 1-3; compare with eval6 |
 
 ## Arbitration (cell12c v3)
 
