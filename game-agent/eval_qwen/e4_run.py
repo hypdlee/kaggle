@@ -8,12 +8,11 @@ import pandas as pd
 MINUTES = 2.0                      # game time per game (the competition plays 10)
 TIME_BUDGET_H = 8.0                # stop starting new variants after this much notebook time
 VARIANTS = {                       # name -> (GGA_FLAGS, GGA_JITTER_SEED); same seeds as eval3 (qwen_s1..s3)
-    'rb_s1': ('REPEAT_FIX=1', '1'),
-    'rb_s2': ('REPEAT_FIX=1', '2'),
-    'rb_s3': ('REPEAT_FIX=1', '3'),
+    'pol_s1': ('REPEAT_FIX=0,POLICY_ENABLE=1', '1'),
 }
 # Optional: only the games the agent fails in most seeds of eval3; None = every non-trivial scored game
-ONLY_GAMES = None
+ONLY_GAMES = ['roads', 'lazer_car', 'radius_raid', 'junojs', 'pulse', 'far_from_ground_control', 'falling_down',
+              'boing_kat', 'stay_off_the_line', 'hyperspace', 'terraform', 'cat_out', 'bridge_the_gap', 'glitched_15']
 meta = json.loads((WORK / 'data/extra_games/games_extra.json').read_text())['games']
 run_games = [g for g, v in meta.items() if v.get('scoring') and not v.get('trivial') and g != 'off_line']
 if ONLY_GAMES:
@@ -78,7 +77,7 @@ def digest(name):
         row = next((r for r in results if r['variant'] == name and r['game'] == game), {})
         print(f'\n=== {game} | raw {row.get("raw")} norm {row.get("norm")} | {len(steps)} steps, {len(models)} model calls')
         print('brief:', brief.get('desc', '')[:220], '| controls:', brief.get('controls', '')[:150])
-        print('tools:', dict(Counter(r['tool'] for r in steps)))
+        print('tools:', dict(Counter(r['tool'] for r in steps)), '| step modes:', dict(Counter(r.get('m', '') for r in steps)))
         refused = [r for r in steps if r.get('ok') is False]
         if refused:
             print(f'refused {len(refused)}:', dict(Counter(r.get('err', '')[:60] for r in refused).most_common(4)))
@@ -86,8 +85,12 @@ def digest(name):
                                                                         if r['tool'] != 'skip').most_common(6)])
         print('model modes:', dict(Counter(r.get('mode', '') for r in models)),
               'mean s', round(sum(r['s'] for r in models) / max(len(models), 1), 2))
-        for r in [m for m in models if m.get('mode') != 'line'][:2]:
+        for r in [m for m in models if m.get('mode') == 'plan'][:1]:
             print('  plan:', r['out'][:200].replace('\n', ' / '))
+        pols = [m for m in models if m.get('mode') == 'policy']
+        print(f'  policies written: {len(pols)}, mean {sum(m["s"] for m in pols) / max(len(pols), 1):.1f} s each')
+        for tag, r in (('first', pols[0]), ('last', pols[-1])) if len(pols) > 1 else (('only', pols[0]),) if pols else ():
+            print(f'  policy ({tag}):', r['out'][:1400].replace('\n', ' / '))
         for r in [m for m in models if m.get('mode') == 'line'][:5]:
             print('  act :', r['out'][:160])
         for r in [m for m in models if m.get('mode') == 'line'][-3:]:
