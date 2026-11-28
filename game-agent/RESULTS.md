@@ -68,3 +68,9 @@ Public Qwen agent on 24 jam games: 0.649, 0.635, 0.717 (mean 0.667, sd 0.044). O
 level with our Gemma agent's 0.594: the model swap alone is not a step change. Real single-run noise is about 0.045 sd,
 so only large effects (0.07+ with 3 seeds each) can be detected offline. Next: per-game logs of the games both agents
 fail, to find systematic failures.
+
+## Offline eval 6 (28 Nov 2026): repeat breaker
+
+Qwen agent + repeat breaker (cell12b): 0.711 over 3 seeds vs 0.667 for the public agent on the same seeds (+0.044,
+about 1.7 standard errors; norm3 0.394 vs 0.352). Gains on the timing and loop games it targets, small losses on some
+racing and shooter games. Kept.

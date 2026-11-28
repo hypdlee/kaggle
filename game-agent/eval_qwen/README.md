@@ -107,7 +107,7 @@ Changes that should generalise (not tied to these games):
   retrying it; and tell the model the program is banned until something changes.
 - **Rescue prose replies:** if a reply has no command but names coordinates, turn "click ... (x, y)" into `click x y`.
 - Later, if these help: a fast closed-loop reflex for one-button timing games, which the model is too slow to play.
-| eval6 | 4 | 28 Nov 2026 01:55 | running: repeat breaker (cell12b + one hook line in cell 12), 24 games, seeds 1-3 as eval3 |
+| eval6 | 4 | 28 Nov 2026 01:55 | done: repeat breaker, 24 games, seeds 1-3: **0.697, 0.712, 0.724 (mean 0.711)** vs eval3 0.649, 0.635, 0.717 (0.667) |
 
 ## Repeat breaker (candidate change 1)
 
@@ -133,3 +133,17 @@ per-game differences point at the change rather than at noise.
 - **Format:** with no room to reason, the model put its analysis in the SCORE line. v2 adds THINK first and only
   accepts a short numeric SCORE.
 - roads: 392 of 565 steps sent no input (`""`); v2's prompt says "" means doing nothing.
+
+## eval6: repeat breaker vs eval3 (same seeds)
+
+| | s1 | s2 | s3 | mean | norm3 mean |
+|---|---|---|---|---|---|
+| eval3 public agent | 0.649 | 0.635 | 0.717 | 0.667 | 0.352 |
+| eval6 + repeat breaker | 0.697 | 0.712 | 0.724 | **0.711** | **0.394** |
+| paired difference | +0.048 | +0.077 | +0.007 | +0.044 | +0.042 |
+
+About 1.7 standard errors: likely real, not proven. Per game (3-seed means, eval3 -> eval6): gains where it was aimed,
+bridge_the_gap 0.33 -> 0.56, falling_down 0.29 -> 0.62, terraform 0.11 -> 0.29, sopwith_back 0.24 -> 0.52,
+backspace_figadore 0.17 -> 0.42, super_section 0.67 -> 0.97; losses on lovely_drive 0.74 -> 0.50, captain_katamov
+0.48 -> 0.26, reverse_ground_battle 0.54 -> 0.37, lazer_car 0.58 -> 0.46. hyperspace unchanged (0.15).
+Verdict: keep it (it targets a real failure and the net is positive); confirm on the leaderboard when convenient.
