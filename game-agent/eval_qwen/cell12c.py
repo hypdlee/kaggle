@@ -27,6 +27,11 @@ ARB_ENABLE = globals().get('ARB_ENABLE', True)   # switch between plain agent an
 ARB_PHASE_S = 15.0             # length of one trial phase
 ARB_TRIALS = 4                 # trial phases at the start of a game (plain, policy, plain, policy)
 ARB_RECHECK_S = 120.0          # after the trials, give the other controller one phase this often
+ARB_MODE = globals().get('ARB_MODE', 'stall')   # 'stall': policy only when the plain agent is stuck; 'trial': eval9
+STALL_S = float(globals().get('STALL_S', 30.0))        # no score rise for this long (plain playing) -> try the policy
+STALL_WARMUP_S = 20.0          # the plain agent always starts the game
+POLICY_TRY_S = float(globals().get('POLICY_TRY_S', 25.0))  # the policy keeps control while it raised the score this recently
+PLAIN_MIN_S = 30.0             # after a failed policy try the plain agent plays at least this long (doubles per failure)
 SCORE_EVERY_S = 4.0            # dedicated score reading this often (cheap model call, number only)
 SYSTEM_SCORE = ('You read the score of a video game from a screenshot. Reply with only the number the game shows as '
                 'the player\'s score, points, money, distance or level (digits only, no words), or ? if there is none.')
@@ -273,6 +278,14 @@ class PolicyAgent(QwenAgent):
         self.score_future = None
         self.score_t = None
         self.ctrl = 'plain'
+        # stall mode
+        self.st_best = None            # best score read so far
+        self.st_rise_t = None          # elapsed of the last score rise (or game start)
+        self.st_seen = 0               # number of arb_reads processed
+        self.st_pol_since = None       # elapsed when the current policy try began
+        self.st_plain_until = 0.0      # plain agent keeps control until this elapsed
+        self.st_fails = 0
+        self.st_log = []               # (elapsed, event) for the trace
 
     # ---- state for the policy --------------------------------------------------------------------------
     def _p_state(self, frame, el):
@@ -465,6 +478,56 @@ class PolicyAgent(QwenAgent):
             return 'policy' if self.arb_choice == 'plain' else 'plain'
         return self.arb_choice
 
+    def _stall_update(self, el):
+        if self.st_rise_t is None:
+            self.st_rise_t = el
+        while self.st_seen < len(self.arb_reads):
+            t, v, _ = self.arb_reads[self.st_seen]
+            self.st_seen += 1
+            if self.st_best is None:
+                self.st_best = v
+            elif v > self.st_best:
+                self.st_best, self.st_rise_t = v, t
+
+    def _stall_ctrl(self, el):
+        self._stall_update(el)
+        if self.arb_start is None:
+            self.arb_start = el
+        p = self.policy
+        ready = p is not None and not p.disabled
+        if self.st_pol_since is not None:                  # policy is trying
+            if not ready:
+                self.st_pol_since = None
+                self.st_plain_until = el + PLAIN_MIN_S
+                self.st_log.append((el, 'policy off'))
+                return 'plain'
+            if self.st_rise_t > self.st_pol_since:          # it raised the score: keep it while it keeps doing so
+                if el - self.st_rise_t < POLICY_TRY_S:
+                    return 'policy'
+                self.st_fails = 0
+            elif el - self.st_pol_since < POLICY_TRY_S:
+                return 'policy'
+            else:
+                self.st_fails += 1
+            self.st_pol_since = None
+            self.st_rise_t = el                             # the plain agent gets a fresh stall window
+            self.st_plain_until = el + PLAIN_MIN_S * (2 ** min(self.st_fails, 3))
+            self.st_log.append((el, f'back to plain (fails {self.st_fails})'))
+            return 'plain'
+        if (ready and el - self.arb_start >= STALL_WARMUP_S and el >= self.st_plain_until
+                and self.st_best is not None and el - self.st_rise_t >= STALL_S):
+            self.st_pol_since = el
+            self.st_log.append((el, f'policy takes over (score {self.st_best:g} flat {el - self.st_rise_t:.0f} s)'))
+            return 'policy'
+        return 'plain'
+
+    def _want_policy_code(self, el):
+        if ARB_MODE != 'stall' or not ARB_ENABLE:
+            return True
+        if self.st_pol_since is not None or self.st_rise_t is None:
+            return self.st_pol_since is not None
+        return el - self.st_rise_t >= STALL_S / 2 and self.st_best is not None
+
     # ---- the fast loop ---------------------------------------------------------------------------------
     def _step(self, obs, tools):
         if not POLICY_ENABLE:
@@ -476,8 +539,9 @@ class PolicyAgent(QwenAgent):
         info = getattr(obs, 'info', None) or {}
         frame = Image.open(io.BytesIO(obs.image)).convert('RGB')
         self.p_state = s = self._p_state(frame, el)
-        self._maybe_write(info, el, frame)
-        want = self._arb_ctrl(el)
+        if self._want_policy_code(el):
+            self._maybe_write(info, el, frame)
+        want = self._stall_ctrl(el) if (ARB_ENABLE and ARB_MODE == 'stall') else self._arb_ctrl(el)
         p = self.policy
         if want == 'policy' and p is not None and not p.disabled:
             self.ctrl = 'policy'
@@ -530,4 +594,4 @@ class PolicyAgent(QwenAgent):
 
 if POLICY_ENABLE:
     QwenAgent = PolicyAgent        # cell 18 builds MODEL_AGENT from this name
-print('code-policy agent', 'on' if POLICY_ENABLE else 'off', '| arbitration', 'on' if ARB_ENABLE else 'off')
+print('code-policy agent', 'on' if POLICY_ENABLE else 'off', '| arbitration', ('on, mode ' + ARB_MODE) if ARB_ENABLE else 'off')

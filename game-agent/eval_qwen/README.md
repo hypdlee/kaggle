@@ -188,3 +188,4 @@ hyperspace 49-87%, sopwith_back 53-86%). Two causes, both visible in the counts:
 2. The score reader gives the policy credit for numbers that are not the score (distance, timers) or for noise, so the
    choice is close to a coin flip; with no score both rates are zero and the alternation keeps running.
 Not submitted. run11 (repeat breaker only) stays the candidate.
+| eval10 | 8 | 28 Nov 2026 15:40 | running: stall takeover (plain agent + repeat breaker plays; the code policy gets 25 s only after the score has been flat 30 s, keeps control while it raises the score, back-off doubles per failed try), 24 games, seeds 1-3; compare with eval6 0.711 |
