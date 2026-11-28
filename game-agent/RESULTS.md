@@ -83,3 +83,7 @@ racing and shooter games. Kept.
 ## run11 (28 Nov): public 0.333
 
 Repeat breaker on top of the public Qwen agent: 0.333 vs 0.324 for run10. Our best so far; the direction matches offline eval6 (+0.044), the size is smaller, as expected with 16 games and run-to-run noise.
+
+## eval10 (28 Nov): code policy only when the plain agent is stuck
+
+0.636 / 0.671 / 0.713, mean 0.673 vs 0.711 for the repeat breaker alone. Not a candidate. run11 (0.333) stays best.

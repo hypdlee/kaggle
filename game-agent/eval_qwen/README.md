@@ -188,4 +188,12 @@ hyperspace 49-87%, sopwith_back 53-86%). Two causes, both visible in the counts:
 2. The score reader gives the policy credit for numbers that are not the score (distance, timers) or for noise, so the
    choice is close to a coin flip; with no score both rates are zero and the alternation keeps running.
 Not submitted. run11 (repeat breaker only) stays the candidate.
-| eval10 | 8 | 28 Nov 2026 15:40 | running: stall takeover (plain agent + repeat breaker plays; the code policy gets 25 s only after the score has been flat 30 s, keeps control while it raises the score, back-off doubles per failed try), 24 games, seeds 1-3; compare with eval6 0.711 |
+| eval10 | 8 | 28 Nov 2026 15:40 | done: **0.636 / 0.671 / 0.713, mean 0.673** (vs eval6 0.711). Stall takeover (plain agent + repeat breaker plays; the code policy gets 25 s only after the score has been flat 30 s, keeps control while it raises the score, back-off doubles per failed try), 24 games, seeds 1-3; compare with eval6 0.711 |
+
+## eval10 verdict: stall takeover also loses (0.673 vs 0.711)
+
+Better than eval9 (0.647) but still below the repeat breaker alone. The policy still ran 40-70% of steps in most games:
+on many games the score only moves at level ends, so 30 s without a rise is normal play, not being stuck.
+Mean of 3 seeds, eval10 vs eval6: wins on terraform 0.52 vs 0.29, lazer_car 0.68 vs 0.46, captain_katamov 0.47 vs 0.26,
+backspace_figadore 0.58 vs 0.42; losses on bridge_the_gap 0.22 vs 0.56, falling_down 0.21 vs 0.62.
+Two evals in a row say the code policy does not pay overall. Not submitted.
