@@ -60,8 +60,9 @@ def _parse_flags(text):
 
 
 _FLAGS = _parse_flags(os.environ.get('GGA_FLAGS', ''))
-for _name in ('cell09.py', 'cell12.py', 'cell12b.py', 'cell18.py', 'cell30.py'):
-    if not os.path.exists(os.path.join(_DIR, _name)):          # cell12b (repeat breaker) is optional
+globals().update(_FLAGS)                                       # seed flags so cells can read them as defaults
+for _name in ('cell09.py', 'cell12.py', 'cell12b.py', 'cell12c.py', 'cell18.py', 'cell30.py'):
+    if not os.path.exists(os.path.join(_DIR, _name)):          # cells 12b/12c (repeat breaker, policy) are optional
         continue
     with open(os.path.join(_DIR, _name)) as _f:
         exec(compile(_f.read(), _name, 'exec'), globals())
@@ -84,7 +85,7 @@ def _trace(rec):
             os.makedirs(_TRACE_DIR, exist_ok=True)
             _TRACE_FILE = os.path.join(_TRACE_DIR, f'{time.time():.3f}_{os.getpid()}.jsonl')
         with open(_TRACE_FILE, 'a') as f:
-            f.write(_json.dumps(rec, default=str)[:600] + '\n')
+            f.write(_json.dumps(rec, default=str)[:3000 if rec.get('mode') == 'policy' else 600] + '\n')
     except Exception:
         pass
 
@@ -109,7 +110,8 @@ if _CALL_LOG or _TRACE_DIR:
                 except OSError:
                     pass
             mode = kwargs.get('mode', args[5] if len(args) > 5 else '')
-            _trace({'k': 'model', 'mode': mode, 's': round(time.time() - t0, 2), 'ok': ok, 'out': (out or '')[:200]})
+            _trace({'k': 'model', 'mode': mode, 's': round(time.time() - t0, 2), 'ok': ok,
+                    'out': (out or '')[:2500 if mode == 'policy' else 200]})
 
     FlashNextBackend.generate = _logged_generate
 
@@ -143,7 +145,8 @@ class Agent(_RoutedAgent):
                 _trace({'k': 'brief', 'desc': str(info.get('description', ''))[:300],
                         'controls': str(info.get('controls', ''))[:200]})
             last = getattr(obs, 'last_action', None) or {}
-            _trace({'k': 'step', 't': round(float(getattr(obs, 'elapsed_s', 0.0) or 0.0), 2),
+            inner = getattr(getattr(self, 'fallback', None), 'gemma', None)
+            _trace({'k': 'step', 't': round(float(getattr(obs, 'elapsed_s', 0.0) or 0.0), 2), 'm': getattr(inner, 'mode', ''),
                     'tool': getattr(action, 'tool', '?'), 'p': str(getattr(action, 'params', ''))[:120],
                     'ok': last.get('ok', True) if isinstance(last, dict) else True,
                     'err': str(last.get('error', ''))[:80] if isinstance(last, dict) else ''})
