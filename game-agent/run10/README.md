@@ -29,4 +29,7 @@ Log check before submitting: model ready at 751 s (weight precaching of 185 GB t
 parquet written. Note: the server must be ready by 13 min into the rerun or the agent plays cheap scripted probes until
 it is; 751 s leaves under 30 s of margin.
 
-**Result:** _pending._
+**Result:** 0.324 public. Level with our Gemma agent (runs 2/5/9: 0.320, 0.321, 0.319) and below the public
+notebook's own versions (0.330 to 0.339). Same conclusion as offline eval3 (Qwen 0.583 vs Gemma 0.594 on the hard
+jam games): the faster model alone is not a step change, and the 0.330 to 0.339 public range is mostly run-to-run
+noise, plus possibly model start-up time (404 to 1,599 s in our evals; the competition starts playing at 13 min).
