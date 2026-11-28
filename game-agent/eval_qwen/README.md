@@ -119,7 +119,7 @@ prompt warning instead, only when the score has stalled).
 Because eval6 uses the same seeds as eval3, a game where the breaker never fires replays eval3's run almost exactly, so
 per-game differences point at the change rather than at noise.
 | eval7 | 5 | 28 Nov 2026 04:00 | done: code-policy agent pilot (cell12c v1), 14 games, seed 1: **0.707** (eval3 on the same 14 games: seed 1 0.729, 3-seed mean 0.681). Within noise. |
-| eval8 | 6 | 28 Nov 2026 04:50 | running: cell12c v2 (per-colour objects, THINK before code), same 14 games, seed 1 |
+| eval8 | 6 | 28 Nov 2026 04:50 | done: policy v2, 14 games, seed 1: **0.716** (norm3 0.323) |
 
 ## Code-policy agent: pilot findings (eval7)
 
@@ -147,3 +147,23 @@ bridge_the_gap 0.33 -> 0.56, falling_down 0.29 -> 0.62, terraform 0.11 -> 0.29, 
 backspace_figadore 0.17 -> 0.42, super_section 0.67 -> 0.97; losses on lovely_drive 0.74 -> 0.50, captain_katamov
 0.48 -> 0.26, reverse_ground_battle 0.54 -> 0.37, lazer_car 0.58 -> 0.46. hyperspace unchanged (0.15).
 Verdict: keep it (it targets a real failure and the net is positive); confirm on the leaderboard when convenient.
+
+## Code-policy agent v2 (eval8), 14 games, seed 1
+
+| | norm | norm3 |
+|---|---|---|
+| eval3 public agent, seed 1 | 0.729 | 0.367 |
+| eval3 public agent, 3-seed mean | 0.681 | |
+| eval6 repeat breaker, 3-seed mean | 0.724 | |
+| eval7 policy v1, seed 1 | 0.707 | |
+| eval8 policy v2, seed 1 | 0.716 | 0.323 |
+
+Mixed, not ahead. The policy is much better on some games and worse on others (norm3, eval8 vs eval3 seed 1):
+roads 0.93 vs 0.48 (raw 2,291 vs 1,166), bridge_the_gap 0.22 vs 0.11, terraform 0.17 vs 0.08, lazer_car 0.26 vs 0.13;
+but stay_off_the_line 0.62 vs 1.00, boing_kat 0.41 vs 1.00, pulse 0.23 vs 0.25, falling_down 0 vs 0.29.
+THINK works: the hyperspace controller reasoned that the red GAME OVER text was being taken for an enemy, and its
+logic uses the small dots now. Still 0 there.
+
+Next idea: the two agents are complementary per game, and the competition plays each game for 10 minutes, long
+enough to try both. Let each game run the policy and the plain agent in turns and keep whichever raises the score
+faster (arbitration on the score the agent already reads every few seconds).
