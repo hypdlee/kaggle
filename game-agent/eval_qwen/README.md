@@ -75,7 +75,7 @@ What it says:
 - **All-or-nothing games dominate the noise:** super_section, captain_katamov, falling_down, backspace_figadore swing
   between 0 and 1 across seeds.
 | eval4 | 2 | 28 Nov 2026 00:05 | done: 8 weakest games, 1 seed, mean 0.150 (bridge 0, hyperspace 0, terraform 0.11, backspace 0, sopwith 0, glitched 0.25, falling 0, super_section 0.85). **Model ready only at 1,599 s.** The saved logs hold only final scores, so no behaviour to read. |
-| eval5 | 3 | 28 Nov 2026 01:00 | running: same 8 games with step and model-reply traces, digest printed in the log |
+| eval5 | 3 | 28 Nov 2026 01:00 | done: 8 weakest games with traces, mean 0.373 (model ready at 384 s). Findings below. |
 
 ## Finding: model start-up time varies from 7 to 27 minutes
 
@@ -84,3 +84,26 @@ Flash-Next was ready at 404 s (eval3), 751 s (run10's notebook) and 1,599 s (eva
 notebook starts the competition server at 13 min whether or not the model is ready; until it is, the agent only plays
 scripted probes. A slow machine in the rerun therefore costs the first game or two, and this is a likely cause of part
 of the spread in the public lineage's scores (0.330 to 0.339 for the same code).
+
+## eval5 findings: why the weak games fail (from per-step traces)
+
+The 8 weak games averaged 0.274, 0.298, 0.315 (eval3 seeds), 0.150 (eval4), 0.373 (eval5): about 0.28 with 0.08 sd per run.
+
+1. **Open-loop timing.** The model writes timed programs and never adapts the numbers to what happened.
+   - bridge_the_gap (hold the mouse to grow a bridge): it sends `hold Mouse 400 530 1000` again and again; the bridge
+     length depends only on the hold time, the game ends, and the next try uses the same 1000 ms. Score 0.
+   - hyperspace (click to switch lanes and dodge): `click; wait 300; click; wait 300; ...` at a fixed rhythm, blind to
+     where the red enemies are. Score 0.
+   - falling_down (steer by moving the mouse beside the hero, click to jump): fixed move/click patterns. Score 0.
+2. **Loops.** glitched_15 (sliding puzzle) repeats the same four clicks (`click 600 550; click 600 450; click 600 350;
+   click 500 350`) many times; the moves cancel out.
+3. **Unusable replies.** Some act replies are prose (`Click the Restart button at (645, 763) to start a new game.`)
+   instead of a command line, which wastes a turn.
+4. Not failures of the start step: every game got past its title screen.
+
+Changes that should generalise (not tied to these games):
+- **Break repeats:** when the same program is sent 3 or more times in the last 8 turns, change its durations
+  (hold/wait milliseconds) by a seeded factor in 0.4 to 1.8, so timing-based games search the parameter instead of
+  retrying it; and tell the model the program is banned until something changes.
+- **Rescue prose replies:** if a reply has no command but names coordinates, turn "click ... (x, y)" into `click x y`.
+- Later, if these help: a fast closed-loop reflex for one-button timing games, which the model is too slow to play.
