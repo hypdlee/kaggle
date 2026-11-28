@@ -23,6 +23,13 @@ POLICY_CALL_BUDGET_S = 0.05    # one policy call must finish within this; 3 over
 POLICY_STATIC_DEFER = 5        # this many unchanged steps in a row (about 1 s): let the original agent act
 POLICY_PAD = 0.0               # seconds to pad a policy step (0 = act every harness tick)
 PSW, PSH = 160, 100            # perception resolution
+ARB_ENABLE = globals().get('ARB_ENABLE', True)   # switch between plain agent and policy by measured score gain
+ARB_PHASE_S = 15.0             # length of one trial phase
+ARB_TRIALS = 4                 # trial phases at the start of a game (plain, policy, plain, policy)
+ARB_RECHECK_S = 120.0          # after the trials, give the other controller one phase this often
+SCORE_EVERY_S = 4.0            # dedicated score reading this often (cheap model call, number only)
+SYSTEM_SCORE = ('You read the score of a video game from a screenshot. Reply with only the number the game shows as '
+                'the player\'s score, points, money, distance or level (digits only, no words), or ? if there is none.')
 
 POLICY_API = '''Your policy is called about 5 times a second (every 0.2 s) and must return quickly.
 policy(s) returns ONE of:
@@ -255,6 +262,17 @@ class PolicyAgent(QwenAgent):
         self.p_state = None
         if not hasattr(self, 'pol_pool'):
             self.pol_pool = ThreadPoolExecutor(max_workers=1)
+            self.score_pool = ThreadPoolExecutor(max_workers=1)
+        # arbitration
+        self.arb_reads = []            # (el, value, controller) from the dedicated score reader
+        self.arb_gain = {'plain': [0.0, 0.0], 'policy': [0.0, 0.0]}   # summed score gain, seconds measured
+        self.arb_start = None          # elapsed when the first trial phase began
+        self.arb_choice = None         # controller chosen after the trials
+        self.arb_other_at = None       # elapsed when the current re-check phase of the other controller began
+        self.arb_next_check = None
+        self.score_future = None
+        self.score_t = None
+        self.ctrl = 'plain'
 
     # ---- state for the policy --------------------------------------------------------------------------
     def _p_state(self, frame, el):
@@ -380,6 +398,73 @@ class PolicyAgent(QwenAgent):
             self.pol_future = self.pol_pool.submit(_run)
             self.pol_t = el
 
+    # ---- arbitration: which controller plays now ---------------------------------------------------------
+    def _read_score_async(self, el, frame):
+        if self.score_future is not None and self.score_future.done():
+            try:
+                t_req, ctrl, out = self.score_future.result()
+            except Exception:
+                t_req, ctrl, out = None, None, ''
+            self.score_future = None
+            v = _parse_num_score((out or '').strip()[:24]) if out and re.search(r'\d', out or '') else None
+            if v is not None and t_req is not None:
+                if self.arb_reads:
+                    t0, v0, c0 = self.arb_reads[-1]
+                    if c0 == ctrl and t_req > t0:       # both readings inside the same controller's time
+                        self.arb_gain[ctrl][0] += max(0.0, v - v0)
+                        self.arb_gain[ctrl][1] += t_req - t0
+                self.arb_reads.append((t_req, v, ctrl))
+                self.num_scores.append((t_req, v))
+        if self.score_future is not None or not MANAGER.ready():
+            return
+        if self.score_t is not None and el - self.score_t < SCORE_EVERY_S:
+            return
+        img = frame.copy()
+        img.thumbnail((768, 768))
+        ctrl, epoch = self.ctrl, self.epoch
+
+        def _run():
+            return el, ctrl, MANAGER.generate(SYSTEM_SCORE, [img], 'Score now:', '', 12, 'line', timeout=20)
+
+        self.score_future = self.score_pool.submit(_run)
+        self.score_t = el
+
+    def _arb_rate(self, ctrl):
+        g, d = self.arb_gain[ctrl]
+        return g / d if d >= 3.0 else None
+
+    def _arb_ctrl(self, el):
+        if not ARB_ENABLE:
+            return 'policy'
+        if self.arb_start is None:
+            self.arb_start = el
+        t = el - self.arb_start
+        if t < ARB_TRIALS * ARB_PHASE_S:                  # trials: plain, policy, plain, policy
+            return 'plain' if int(t // ARB_PHASE_S) % 2 == 0 else 'policy'
+        if self.arb_choice is None:
+            rp, rq = self._arb_rate('plain'), self._arb_rate('policy')
+            if rp is None and rq is None:
+                self.arb_choice = 'plain'                 # no readable score: the plain agent is the safe default
+            elif rq is None:
+                self.arb_choice = 'plain'
+            elif rp is None:
+                self.arb_choice = 'policy'
+            else:
+                self.arb_choice = 'policy' if rq > rp else 'plain'
+            self.arb_next_check = el + ARB_RECHECK_S
+        if self.arb_other_at is not None:                 # a re-check phase of the other controller is running
+            if el - self.arb_other_at < ARB_PHASE_S:
+                return 'policy' if self.arb_choice == 'plain' else 'plain'
+            self.arb_other_at = None
+            rp, rq = self._arb_rate('plain'), self._arb_rate('policy')
+            if rp is not None and rq is not None:
+                self.arb_choice = 'policy' if rq > rp else 'plain'
+            self.arb_next_check = el + ARB_RECHECK_S
+        elif self.arb_next_check is not None and el >= self.arb_next_check:
+            self.arb_other_at = el
+            return 'policy' if self.arb_choice == 'plain' else 'plain'
+        return self.arb_choice
+
     # ---- the fast loop ---------------------------------------------------------------------------------
     def _step(self, obs, tools):
         if not POLICY_ENABLE:
@@ -392,8 +477,15 @@ class PolicyAgent(QwenAgent):
         frame = Image.open(io.BytesIO(obs.image)).convert('RGB')
         self.p_state = s = self._p_state(frame, el)
         self._maybe_write(info, el, frame)
+        want = self._arb_ctrl(el)
         p = self.policy
-        if p is None or p.disabled or s.static >= POLICY_STATIC_DEFER:
+        if want == 'policy' and p is not None and not p.disabled:
+            self.ctrl = 'policy'
+        else:
+            self.ctrl = 'plain'
+        if ARB_ENABLE:
+            self._read_score_async(el, frame)
+        if self.ctrl == 'plain' or s.static >= POLICY_STATIC_DEFER:
             return super()._step(obs, tools)
         if id(tools) != self._tools_id:
             self.table, self._tools_id = ToolTable(tools), id(tools)
@@ -438,4 +530,4 @@ class PolicyAgent(QwenAgent):
 
 if POLICY_ENABLE:
     QwenAgent = PolicyAgent        # cell 18 builds MODEL_AGENT from this name
-print('code-policy agent', 'on' if POLICY_ENABLE else 'off')
+print('code-policy agent', 'on' if POLICY_ENABLE else 'off', '| arbitration', 'on' if ARB_ENABLE else 'off')
