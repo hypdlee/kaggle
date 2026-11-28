@@ -87,3 +87,8 @@ Repeat breaker on top of the public Qwen agent: 0.333 vs 0.324 for run10. Our be
 ## eval10 (28 Nov): code policy only when the plain agent is stuck
 
 0.636 / 0.671 / 0.713, mean 0.673 vs 0.711 for the repeat breaker alone. Not a candidate. run11 (0.333) stays best.
+
+## eval11 (28-29 Nov): 0.360 stack (v2) with and without the repeat breaker
+
+v2 0.641, v2 + repeat breaker 0.661 (+0.020, all 3 seeds positive). Offline ranks v2 below the 0.339 agent (0.667) even
+though v2 is better on the public LB: use the offline eval only to compare changes on the same stack.
