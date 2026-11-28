@@ -79,3 +79,7 @@ racing and shooter games. Kept.
 
 24 jam games, 2 min, seeds 1-3: 0.656 / 0.683 / 0.603, mean 0.647, vs 0.711 for the repeat breaker alone (eval6) and
 0.667 for the public agent (eval3). Not a candidate for submission. Details in eval_qwen/README.md.
+
+## run11 (28 Nov): public 0.333
+
+Repeat breaker on top of the public Qwen agent: 0.333 vs 0.324 for run10. Our best so far; the direction matches offline eval6 (+0.044), the size is smaller, as expected with 16 games and run-to-run noise.
