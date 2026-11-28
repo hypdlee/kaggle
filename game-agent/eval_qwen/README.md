@@ -118,3 +118,18 @@ prompt warning instead, only when the score has stalled).
 
 Because eval6 uses the same seeds as eval3, a game where the breaker never fires replays eval3's run almost exactly, so
 per-game differences point at the change rather than at noise.
+| eval7 | 5 | 28 Nov 2026 04:00 | done: code-policy agent pilot (cell12c v1), 14 games, seed 1: **0.707** (eval3 on the same 14 games: seed 1 0.729, 3-seed mean 0.681). Within noise. |
+| eval8 | 6 | 28 Nov 2026 04:50 | running: cell12c v2 (per-colour objects, THINK before code), same 14 games, seed 1 |
+
+## Code-policy agent: pilot findings (eval7)
+
+- Qwen writes valid controllers: 9 to 13 per game, about 5 s each, no rejections seen in the digest; the policy acted
+  on most steps (roads 556 of 565 steps, pulse 496 of 526, far_from_ground_control 393 of 453).
+- The controllers are sensible: find the restart button, measure the buildings in bridge_the_gap, track the player.
+- **Perception gap:** objects were connected areas of any non-background colour, so a dot on a track merged with the
+  track. In hyperspace the model wrote that the object list "only shows one large object ... the small dots aren't
+  being detected". v2 labels each colour separately (red and green dots on a white figure-8 are now separate objects,
+  tracked at 190 units/s against a true 187).
+- **Format:** with no room to reason, the model put its analysis in the SCORE line. v2 adds THINK first and only
+  accepts a short numeric SCORE.
+- roads: 392 of 565 steps sent no input (`""`); v2's prompt says "" means doing nothing.
