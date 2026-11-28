@@ -74,3 +74,8 @@ fail, to find systematic failures.
 Qwen agent + repeat breaker (cell12b): 0.711 over 3 seeds vs 0.667 for the public agent on the same seeds (+0.044,
 about 1.7 standard errors; norm3 0.394 vs 0.352). Gains on the timing and loop games it targets, small losses on some
 racing and shooter games. Kept.
+
+## eval9 (28 Nov): arbitration between the code policy and the plain agent
+
+24 jam games, 2 min, seeds 1-3: 0.656 / 0.683 / 0.603, mean 0.647, vs 0.711 for the repeat breaker alone (eval6) and
+0.667 for the public agent (eval3). Not a candidate for submission. Details in eval_qwen/README.md.

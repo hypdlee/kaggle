@@ -167,7 +167,7 @@ logic uses the small dots now. Still 0 there.
 Next idea: the two agents are complementary per game, and the competition plays each game for 10 minutes, long
 enough to try both. Let each game run the policy and the plain agent in turns and keep whichever raises the score
 faster (arbitration on the score the agent already reads every few seconds).
-| eval9 | 7 | 28 Nov 2026 07:10 | running (model ready 391 s, smoke 0.96, 24 games x 3 variants started): arbitration (policy + plain agent with repeat breaker, switched by measured score gain), 24 games, seeds 1-3; compare with eval6 |
+| eval9 | 7 | 28 Nov 2026 07:10 | done: arbitration, 24 games, seeds 1-3: **0.656 / 0.683 / 0.603, mean 0.647** vs eval6 0.711 (same seeds). Worse than the repeat breaker alone and than the public agent (0.667). 10,582 s, no model errors. |
 
 ## Arbitration (cell12c v3)
 
@@ -176,3 +176,15 @@ plain, policy, plain, policy (the policy is written in the background during the
 score gain per second is summed (drops such as restarts count as 0); then the faster one plays, and the other gets
 one 15 s phase every 2 minutes to re-check. No readable score: the plain agent (with the repeat breaker) plays.
 Unit-checked with fake games: policy-favouring score -> policy chosen, plain-favouring -> plain, no score -> plain.
+
+## eval9 verdict: arbitration loses (0.647 vs 0.711)
+
+Per game, mean of seeds 1-3 (eval9 arbitration vs eval6 repeat breaker): falling_down 0.00 vs 0.62,
+sopwith_back 0.07 vs 0.52, backspace_figadore 0.42 vs 0.42, captain_katamov 0.34 vs 0.26, bridge_the_gap 0.67 vs 0.56,
+terraform 0.25 vs 0.29, lazer_car 0.52 vs 0.46, hyperspace 0.04 vs 0.15.
+The policy ran 50-90% of the steps in most games, including games where it scores nothing (falling_down 78-83%,
+hyperspace 49-87%, sopwith_back 53-86%). Two causes, both visible in the counts:
+1. The trials cost half of a 2-minute game (4 x 15 s), and every switch drops the plain agent's context.
+2. The score reader gives the policy credit for numbers that are not the score (distance, timers) or for noise, so the
+   choice is close to a coin flip; with no score both rates are zero and the alternation keeps running.
+Not submitted. run11 (repeat breaker only) stays the candidate.
