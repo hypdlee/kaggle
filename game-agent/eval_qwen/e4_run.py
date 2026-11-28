@@ -8,7 +8,7 @@ import pandas as pd
 MINUTES = 2.0                      # game time per game (the competition plays 10)
 TIME_BUDGET_H = 8.0                # stop starting new variants after this much notebook time
 VARIANTS = {                       # name -> (GGA_FLAGS, GGA_JITTER_SEED); same seeds as eval3 (qwen_s1..s3)
-    'pol_s1': ('REPEAT_FIX=0,POLICY_ENABLE=1', '1'),
+    'pol2_s1': ('REPEAT_FIX=0,POLICY_ENABLE=1', '1'),
 }
 # Optional: only the games the agent fails in most seeds of eval3; None = every non-trivial scored game
 ONLY_GAMES = ['roads', 'lazer_car', 'radius_raid', 'junojs', 'pulse', 'far_from_ground_control', 'falling_down',

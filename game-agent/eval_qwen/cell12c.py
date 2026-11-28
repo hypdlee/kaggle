@@ -18,7 +18,7 @@ except Exception:                       # scipy is in the Kaggle image; without 
 POLICY_ENABLE = globals().get('POLICY_ENABLE', True)
 POLICY_EVERY_S = 12.0          # rewrite the policy at least this often while playing
 POLICY_MIN_GAP_S = 4.0         # never ask for a rewrite more often than this
-POLICY_MAX_TOKENS = 900
+POLICY_MAX_TOKENS = 1100
 POLICY_CALL_BUDGET_S = 0.05    # one policy call must finish within this; 3 overruns disable it
 POLICY_STATIC_DEFER = 5        # this many unchanged steps in a row (about 1 s): let the original agent act
 POLICY_PAD = 0.0               # seconds to pad a policy step (0 = act every harness tick)
@@ -36,7 +36,8 @@ All coordinates are on a 0-999 grid over the game screen (x to the right, y down
 
 s (read only, except s.mem):
   s.t        seconds since this game started
-  s.objs     objects on screen: connected areas that differ from the background colour, biggest first (up to 30)
+  s.objs     objects on screen: connected areas of one colour (background excluded), biggest first (up to 48);
+             a small dot on a line or a coin on a platform is its own object
   s.moving   the objects in s.objs that are moving (tracked between calls), with velocity
   s.changed  fraction of the screen that changed since the last call (0..1)
   s.static   number of calls in a row with almost no change
@@ -63,10 +64,13 @@ How to write a good controller:
 - Measure, do not guess: if a timing or size matters, compute it from object positions and widths.
 - If the score stalls or the game keeps ending, change the logic, not only the numbers.
 - Return None on title, menu, pause and game-over screens and in situations your code does not cover.
+- During play, keep sending inputs the game needs; "" means doing nothing this tick, which rarely scores.
 
 Reply in exactly this format:
-SCORE: the score shown on the screen now, or ?
-NOTE: one or two lines: what you control, what matters, what your new controller does differently
+THINK: a few short lines of reasoning: what you control, what kills you or scores, what the objects list shows,
+       why the current controller is or is not working
+SCORE: only the number shown on the screen now (e.g. 120), or ?
+NOTE: one line: what your new controller does
 ```python
 def policy(s):
     ...
@@ -170,13 +174,17 @@ class _Perception:
         bg_rgb = tuple(int(v) for v in a[key == bgk].mean(0)) if counts[bgk] else (0, 0, 0)
         objs = []
         if _ndi is not None:
-            lab, n = _ndi.label(key != bgk)
-            if n:
+            # Label each colour separately (up to 16 colours, 6 pieces each), so a small dot on a track or a coin
+            # on a platform is its own object instead of merging with whatever non-background thing it touches.
+            order = [int(c) for c in np.argsort(counts)[::-1][:24] if c != bgk and counts[c] >= 3][:16]
+            for c in order:
+                lab, n = _ndi.label(key == c)
+                if not n:
+                    continue
                 sizes = np.bincount(lab.ravel())
                 sizes[0] = 0
-                order = np.argsort(sizes)[::-1][:30]
                 slices = _ndi.find_objects(lab)
-                for idx in order:
+                for idx in np.argsort(sizes)[::-1][:6]:
                     if sizes[idx] < 2:
                         break
                     sl = slices[idx - 1]
@@ -188,7 +196,9 @@ class _Perception:
                                    w=int((sl[1].stop - sl[1].start) * 1000 / PSW),
                                    h=int((sl[0].stop - sl[0].start) * 1000 / PSH),
                                    area=float(sizes[idx]) / (PSW * PSH),
-                                   r=int(col[0]), g=int(col[1]), b=int(col[2]), id=int(idx)))
+                                   r=int(col[0]), g=int(col[1]), b=int(col[2]), id=len(objs)))
+            objs.sort(key=lambda o: -o.area)
+            objs = objs[:48]
         moving, changed = [], 1.0
         if self.prev is not None:
             changed = float((np.abs(a - self.prev).sum(2) > 60).mean())
@@ -257,9 +267,12 @@ class PolicyAgent(QwenAgent):
 
     def _objects_text(self, s):
         lines = [f'background rgb={s.bg}; screen changed {100 * s.changed:.1f}% since last call; static calls {s.static}']
-        lines += ['objs: ' + '; '.join(repr(o) for o in s.objs[:14])]
         if s.moving:
             lines += ['moving: ' + '; '.join(repr(o) for o in s.moving[:8])]
+        small = [o for o in s.objs if o.area < 0.01][:12]
+        big = [o for o in s.objs if o.area >= 0.01][:8]
+        lines += ['small objects: ' + ('; '.join(repr(o) for o in small) or 'none')]
+        lines += ['large areas: ' + ('; '.join(repr(o) for o in big) or 'none')]
         return '\n'.join(lines)
 
     # ---- the writer (background) -----------------------------------------------------------------------
@@ -291,11 +304,11 @@ class PolicyAgent(QwenAgent):
             text.append('Earlier controllers this game: ' + ' | '.join(h for _, h in self.policy_hist[-3:]))
         text.append('Recent inputs (oldest first):\n' + self._log_text(6))
         text.append('Write the improved controller now.')
-        return (SYSTEM_POLICY, [img], '\n'.join(text), 'SCORE:', POLICY_MAX_TOKENS, 'policy')
+        return (SYSTEM_POLICY, [img], '\n'.join(text), 'THINK:', POLICY_MAX_TOKENS, 'policy')
 
     def _install(self, out, el):
         m = re.search(r'SCORE\s*:\s*([^\n]*)', out)
-        if m and m.group(1).strip() not in ('', '?'):
+        if m and m.group(1).strip() not in ('', '?') and len(m.group(1).strip()) <= 24 and re.search(r'\d', m.group(1)):
             sc = m.group(1).strip()[:24]
             self.scores.append((el, sc))
             nv = _parse_num_score(sc)
