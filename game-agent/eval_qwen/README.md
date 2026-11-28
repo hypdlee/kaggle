@@ -107,3 +107,14 @@ Changes that should generalise (not tied to these games):
   retrying it; and tell the model the program is banned until something changes.
 - **Rescue prose replies:** if a reply has no command but names coordinates, turn "click ... (x, y)" into `click x y`.
 - Later, if these help: a fast closed-loop reflex for one-button timing games, which the model is too slow to play.
+| eval6 | 4 | 28 Nov 2026 01:55 | running: repeat breaker (cell12b + one hook line in cell 12), 24 games, seeds 1-3 as eval3 |
+
+## Repeat breaker (candidate change 1)
+
+`cell12b.py` plus a two-line hook in `cell12_rb.py` (the public cell 12 with `ops = self._break_repeat(ops)` after the
+act reply is parsed). Off with `REPEAT_FIX=0`. Unit-checked: repeats 3+ of `hold Mouse 400 530 1000` become 500,
+1600, 700, 1300 ms; no change while the score rises; resets each game; click-only programs untouched (they get the
+prompt warning instead, only when the score has stalled).
+
+Because eval6 uses the same seeds as eval3, a game where the breaker never fires replays eval3's run almost exactly, so
+per-game differences point at the change rather than at noise.

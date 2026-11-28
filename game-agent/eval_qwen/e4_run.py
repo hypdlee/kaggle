@@ -7,12 +7,13 @@ import pandas as pd
 
 MINUTES = 2.0                      # game time per game (the competition plays 10)
 TIME_BUDGET_H = 8.0                # stop starting new variants after this much notebook time
-VARIANTS = {                       # name -> (GGA_FLAGS, GGA_JITTER_SEED)
-    'qwen_s1': ('', '1'),
+VARIANTS = {                       # name -> (GGA_FLAGS, GGA_JITTER_SEED); same seeds as eval3 (qwen_s1..s3)
+    'rb_s1': ('REPEAT_FIX=1', '1'),
+    'rb_s2': ('REPEAT_FIX=1', '2'),
+    'rb_s3': ('REPEAT_FIX=1', '3'),
 }
-# eval4 (diagnostic): only the games the agent fails in most seeds of eval3; None = every non-trivial scored game
-ONLY_GAMES = ['bridge_the_gap', 'hyperspace', 'terraform', 'backspace_figadore', 'sopwith_back', 'glitched_15',
-              'falling_down', 'super_section']
+# Optional: only the games the agent fails in most seeds of eval3; None = every non-trivial scored game
+ONLY_GAMES = None
 meta = json.loads((WORK / 'data/extra_games/games_extra.json').read_text())['games']
 run_games = [g for g, v in meta.items() if v.get('scoring') and not v.get('trivial') and g != 'off_line']
 if ONLY_GAMES:
