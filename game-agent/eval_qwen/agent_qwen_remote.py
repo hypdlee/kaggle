@@ -146,7 +146,7 @@ class Agent(_RoutedAgent):
                         'controls': str(info.get('controls', ''))[:200]})
             last = getattr(obs, 'last_action', None) or {}
             inner = getattr(getattr(self, 'fallback', None), 'gemma', None)
-            _trace({'k': 'step', 't': round(float(getattr(obs, 'elapsed_s', 0.0) or 0.0), 2), 'm': getattr(inner, 'mode', ''),
+            _trace({'k': 'step', 't': round(float(getattr(obs, 'elapsed_s', 0.0) or 0.0), 2), 'm': getattr(inner, 'mode', ''), 'c': getattr(inner, 'ctrl', ''),
                     'tool': getattr(action, 'tool', '?'), 'p': str(getattr(action, 'params', ''))[:120],
                     'ok': last.get('ok', True) if isinstance(last, dict) else True,
                     'err': str(last.get('error', ''))[:80] if isinstance(last, dict) else ''})
