@@ -13,4 +13,14 @@ is 0.351 for ozertuu's run (kozykappa's run of the same stack: 0.360), against o
 
 | Eval | Version | Started | Result |
 |---|---|---|---|
-| eval11 | 9 | 28 Nov 2026 18:25 | running (model ready 685 s, smoke 0.69, 24 games x 6 variants started) |
+| eval11 | 9 | 28 Nov 2026 18:25 | done: v2 0.619 / 0.660 / 0.644 (mean 0.641); v2rb 0.631 / 0.683 / 0.670 (mean 0.661). +0.020, positive on all 3 seeds (+0.012, +0.023, +0.026). 20,646 s. |
+
+## eval11 findings
+
+- The repeat breaker still helps on the v2 stack, by less than on 0.339 (+0.020 vs +0.044), on every seed.
+  Per game (mean of 3 seeds, rb minus v2): backspace_figadore +0.75, super_section +0.34, captain_katamov +0.23,
+  lazer_car +0.17, roads +0.09; falling_down -0.43 (0 on all three rb seeds), bridge_the_gap -0.22, hyperspace -0.22,
+  starship_toggle -0.14, lovely_drive -0.10.
+- **Offline does not rank the stacks the way the leaderboard does.** v2 scores 0.641 offline against 0.667 for the
+  0.339 agent (eval3), yet 0.351-0.360 on the public LB against 0.324. The jam-game eval is a fair test of a change to one
+  stack (paired seeds), not of one stack against another.
