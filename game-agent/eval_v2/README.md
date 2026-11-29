@@ -16,6 +16,7 @@ is 0.351 for ozertuu's run (kozykappa's run of the same stack: 0.360), against o
 | eval11 | 9 | 28 Nov 2026 18:25 | done: v2 0.619 / 0.660 / 0.644 (mean 0.641); v2rb 0.631 / 0.683 / 0.670 (mean 0.661). +0.020, positive on all 3 seeds (+0.012, +0.023, +0.026). 20,646 s. |
 
 | eval12 | 10 | 29 Nov 2026 12:30 | running: v2 + repeat breaker + coach extras (cell 12d), seeds 1-3; baseline eval11 v2rb 0.631 / 0.683 / 0.670 |
+| eval13 | gga-eval-b v1 | 29 Nov 2026 12:05 | running: eval12 variant + coach as one running conversation per game with thinking on (cell 12e), seeds 1-3 |
 
 ## eval11 findings
 
