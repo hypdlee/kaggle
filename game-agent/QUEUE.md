@@ -39,4 +39,4 @@ run9 question: do 512 px frames help on the leaderboard too? Offline eval2 had t
 | run11 | done **0.333** (28 Nov, about 8 h to score) | run10 + repeat breaker (cell 12b) | offline eval6 +0.044 over run10's agent; LB +0.009 over run10 |
 | run12 | done **0.332** (29 Nov, about 8 h) | fork of public GGA Agent 0.360+ (v2 stack), unchanged | public runs of the same stack: 0.351 / 0.360 |
 | run13 | done **0.322** (29 Nov, about 8 h) | run12 + repeat breaker (cell 12b) | offline eval11 +0.020; LB -0.010 vs run12, inside the noise |
-| run14 | submitted 29 Nov 15:40 | run13 + coach extras (cell 12d) | offline eval12 0.705 vs 0.661 |
+| run14 | done **0.317** (29 Nov) | run13 + coach extras (cell 12d) | offline eval12 0.705 vs 0.661; LB lowest of the v2 runs |

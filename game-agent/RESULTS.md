@@ -111,3 +111,9 @@ Largest offline gain on the v2 stack so far. Prepared as run14.
 ## eval13b (29 Nov): coach as one running conversation with thinking
 
 0.704 vs 0.705 for eval12 without it. No gain on 2-minute games; not adopted. run14 (eval12's agent) is the candidate.
+
+## run14 (29 Nov): 0.317
+
+Offline +0.044 (all 3 seeds) became 0.317 on the public LB, the lowest of the three v2 runs. Three times now an offline
+gain on the jam games has not shown on the leaderboard (run9, run13, run14), and the jam eval ranked v2 below v8 while
+the LB ranks it above. The jam-game eval does not predict the leaderboard and should no longer decide submissions.
