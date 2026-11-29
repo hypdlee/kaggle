@@ -15,7 +15,7 @@ is 0.351 for ozertuu's run (kozykappa's run of the same stack: 0.360), against o
 |---|---|---|---|
 | eval11 | 9 | 28 Nov 2026 18:25 | done: v2 0.619 / 0.660 / 0.644 (mean 0.641); v2rb 0.631 / 0.683 / 0.670 (mean 0.661). +0.020, positive on all 3 seeds (+0.012, +0.023, +0.026). 20,646 s. |
 
-| eval12 | 10 | 29 Nov 2026 12:30 | running: v2 + repeat breaker + coach extras (cell 12d), seeds 1-3; baseline eval11 v2rb 0.631 / 0.683 / 0.670 |
+| eval12 | 10 | 29 Nov 2026 11:55 | done: v2 + repeat breaker + coach extras (cell 12d): **0.704 / 0.694 / 0.718, mean 0.705** vs eval11 v2rb 0.631 / 0.683 / 0.670 (0.661): +0.044, all 3 seeds positive (+0.073, +0.011, +0.048); +0.064 over the unchanged stack (0.641). |
 | eval13 | gga-eval-b v1 | 29 Nov 2026 12:05 | running: eval12 variant + coach as one running conversation per game with thinking on (cell 12e), seeds 1-3 |
 
 ## eval11 findings
@@ -27,3 +27,10 @@ is 0.351 for ozertuu's run (kozykappa's run of the same stack: 0.360), against o
 - **Offline does not rank the stacks the way the leaderboard does.** v2 scores 0.641 offline against 0.667 for the
   0.339 agent (eval3), yet 0.351-0.360 on the public LB against 0.324. The jam-game eval is a fair test of a change to one
   stack (paired seeds), not of one stack against another.
+
+## eval12 findings: coach extras +0.044
+
+Per game, mean of 3 seeds, eval12 vs eval11 v2rb: falling_down 0.30 vs 0.00, bridge_the_gap 0.33 vs 0.00,
+reverse_ground_battle 0.68 vs 0.49, starship_toggle 0.94 vs 0.79, lovely_drive 0.47 vs 0.37, dive_and_pick 1.00 vs 0.89,
+far_from_ground_control 1.00 vs 0.88; loss on lazer_car 0.50 vs 0.81. The two games the repeat breaker had broken
+(falling_down, bridge_the_gap) came back. Candidate run14 = run13 + cell 12d.
