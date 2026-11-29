@@ -107,3 +107,7 @@ Nothing we have changed moves the public score beyond the noise; the gap to the 
 
 0.704 / 0.694 / 0.718 (mean 0.705) vs 0.661 for the same stack with the repeat breaker: +0.044, every seed positive.
 Largest offline gain on the v2 stack so far. Prepared as run14.
+
+## eval13b (29 Nov): coach as one running conversation with thinking
+
+0.704 vs 0.705 for eval12 without it. No gain on 2-minute games; not adopted. run14 (eval12's agent) is the candidate.
