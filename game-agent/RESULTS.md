@@ -97,3 +97,8 @@ though v2 is better on the public LB: use the offline eval only to compare chang
 
 Three public runs of the same agent: 0.360, 0.351, 0.332. Leaderboard noise between runs of one agent is about
 +-0.015, as large as every gain we have measured (run11 vs run10 +0.009). Single submissions cannot rank close variants.
+
+## run13 (29 Nov): 0.360 stack + repeat breaker scores 0.322
+
+vs 0.332 for run12. Public scores of our last four submissions: 0.324, 0.333, 0.332, 0.322, all one cluster.
+Nothing we have changed moves the public score beyond the noise; the gap to the top (0.475) needs a different approach.
