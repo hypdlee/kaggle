@@ -8,12 +8,9 @@ import pandas as pd
 MINUTES = 2.0                      # game time per game (the competition plays 10)
 TIME_BUDGET_H = 8.0                # stop starting new variants after this much notebook time
 VARIANTS = {
-    'v2_s1': ('REPEAT_FIX=0', '1'),
-    'v2rb_s1': ('REPEAT_FIX=1', '1'),
-    'v2_s2': ('REPEAT_FIX=0', '2'),
-    'v2rb_s2': ('REPEAT_FIX=1', '2'),
-    'v2_s3': ('REPEAT_FIX=0', '3'),
-    'v2rb_s3': ('REPEAT_FIX=1', '3'),
+    'v2rbc_s1': ('REPEAT_FIX=1,COACH_PLUS=1', '1'),
+    'v2rbc_s2': ('REPEAT_FIX=1,COACH_PLUS=1', '2'),
+    'v2rbc_s3': ('REPEAT_FIX=1,COACH_PLUS=1', '3'),
 }
 # Optional: only the games the agent fails in most seeds of eval3; None = every non-trivial scored game
 ONLY_GAMES = None
