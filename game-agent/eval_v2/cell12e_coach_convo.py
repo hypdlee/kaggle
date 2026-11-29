@@ -25,6 +25,16 @@ if COACH_CONVO:
     COACH_STALE_S = 22.0 if COACH_THINK else 14.0
 
 
+def _cv_trace(mode, ok, secs, out, think_chars, fell_back):
+    tr = globals().get('_trace')          # the offline eval's per-step trace; absent in the submission
+    if tr is not None:
+        try:
+            tr({'k': 'model', 'mode': 'convo' + ('-fallback' if fell_back else ''), 's': round(secs, 2), 'ok': ok,
+                'out': (out or '')[:200], 'think': think_chars})
+        except Exception:
+            pass
+
+
 class _ConvoHist:
     def __init__(self):
         self.turns = []            # (user_text, assistant_text)
@@ -64,16 +74,36 @@ class ConvoClient(FlashNextBackend):
             body.update(temperature=0.6, top_p=0.95, top_k=20)
         else:
             body.update(temperature=0.0, top_p=1.0, top_k=1)
-        req = _urlreq.Request(f'{self.url}/v1/chat/completions', data=_json.dumps(body).encode(),
-                              headers={'Content-Type': 'application/json'})
-        with _urlreq.urlopen(req, timeout=CONVO_TIMEOUT_S) as r:
-            msg = _json.loads(r.read())['choices'][0]['message']
-        answer = (msg.get('content') or '').strip()
-        reasoning = (msg.get('reasoning_content') or '').strip()
-        m = re.search(r'(?s)<think>(.*?)</think>', answer)
-        if m:
-            reasoning = reasoning or m.group(1).strip()
-            answer = answer.replace(m.group(0), '').strip()
+        t0 = time.time()
+
+        def _call(b):
+            req = _urlreq.Request(f'{self.url}/v1/chat/completions', data=_json.dumps(b).encode(),
+                                  headers={'Content-Type': 'application/json'})
+            with _urlreq.urlopen(req, timeout=CONVO_TIMEOUT_S) as r:
+                msg = _json.loads(r.read())['choices'][0]['message']
+            a = (msg.get('content') or '').strip()
+            rs = (msg.get('reasoning_content') or '').strip()
+            mm = re.search(r'(?s)<think>(.*?)</think>', a)
+            if mm:
+                rs = rs or mm.group(1).strip()
+                a = a.replace(mm.group(0), '').strip()
+            if '<think>' in a and '</think>' not in a:          # reasoning cut off by the token limit
+                rs, a = rs or a.replace('<think>', '').strip(), ''
+            return a, rs
+
+        fell_back = False
+        try:
+            answer, reasoning = _call(body)
+        except Exception as e:
+            _cv_trace(mode, 'err', time.time() - t0, repr(e)[:200], 0, False)
+            raise
+        if COACH_THINK and not re.search(r'(PLAN|ACT)\s*:', answer):
+            # the reasoning used the whole budget: answer again at once without thinking, same conversation
+            fell_back = True
+            body.update(max_tokens=int(max_new), temperature=0.0, top_p=1.0, top_k=1,
+                        chat_template_kwargs={'enable_thinking': False})
+            answer, _ = _call(body)
+        _cv_trace(mode, 'ok', time.time() - t0, answer, len(reasoning), fell_back)
         if prefill and answer and not answer.lstrip().upper().startswith(prefill.rstrip(':').upper()):
             i = answer.upper().find(prefill.rstrip(':').upper())
             answer = answer[i:] if i >= 0 else prefill + ' ' + answer
