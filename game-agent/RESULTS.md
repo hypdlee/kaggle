@@ -102,3 +102,8 @@ Three public runs of the same agent: 0.360, 0.351, 0.332. Leaderboard noise betw
 
 vs 0.332 for run12. Public scores of our last four submissions: 0.324, 0.333, 0.332, 0.322, all one cluster.
 Nothing we have changed moves the public score beyond the noise; the gap to the top (0.475) needs a different approach.
+
+## eval12 (29 Nov): coach extras (frame before a scene change, difference image, kept lessons)
+
+0.704 / 0.694 / 0.718 (mean 0.705) vs 0.661 for the same stack with the repeat breaker: +0.044, every seed positive.
+Largest offline gain on the v2 stack so far. Prepared as run14.
