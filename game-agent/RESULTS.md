@@ -92,3 +92,8 @@ Repeat breaker on top of the public Qwen agent: 0.333 vs 0.324 for run10. Our be
 
 v2 0.641, v2 + repeat breaker 0.661 (+0.020, all 3 seeds positive). Offline ranks v2 below the 0.339 agent (0.667) even
 though v2 is better on the public LB: use the offline eval only to compare changes on the same stack.
+
+## run12 (29 Nov): unchanged 0.360 stack scores 0.332
+
+Three public runs of the same agent: 0.360, 0.351, 0.332. Leaderboard noise between runs of one agent is about
++-0.015, as large as every gain we have measured (run11 vs run10 +0.009). Single submissions cannot rank close variants.

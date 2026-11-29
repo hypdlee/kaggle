@@ -8,3 +8,7 @@ command that caused it, ACT_SECONDS 0.25. Public scores of the same stack: 0.351
 
 Log check before submitting: clean run 398 s, model ready at 379 s, "Loaded agent: Agent", placeholder parquet written.
 Submitted 28 Nov 2026 about 18:55 Malta time with Ankit's yes.
+
+## Result
+
+Public 0.332. The same stack scored 0.360 (kozykappa) and 0.351 (ozertuu): three runs of one agent span 0.332-0.360.
