@@ -61,7 +61,7 @@ def _parse_flags(text):
 
 _FLAGS = _parse_flags(os.environ.get('GGA_FLAGS', ''))
 globals().update(_FLAGS)                                       # seed flags so cells can read them as defaults
-for _name in ('cell09.py', 'cell12.py', 'cell12b.py', 'cell12c.py', 'cell12d.py', 'cell18.py', 'cell30.py'):
+for _name in ('cell09.py', 'cell12.py', 'cell12b.py', 'cell12c.py', 'cell12d.py', 'cell12e.py', 'cell18.py', 'cell30.py'):
     if not os.path.exists(os.path.join(_DIR, _name)):          # cells 12b/12c (repeat breaker, policy) are optional
         continue
     with open(os.path.join(_DIR, _name)) as _f:
