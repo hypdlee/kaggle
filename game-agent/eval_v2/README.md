@@ -42,3 +42,14 @@ Mean 0.704 vs 0.705. Per game it trades: better on bridge_the_gap (0.78 vs 0.33)
 lazer_car (0.65 vs 0.50); worse on dive_and_pick (0.56 vs 1.00), falling_down (0.12 vs 0.30). About 8 coach calls per
 2-minute game and 43% of thinking replies hit the token limit. The jam-game eval is only 2 minutes per game, so a
 memory of earlier turns has little to build on; it may matter more if the hidden games run longer. Not adopted.
+
+## The 2-minute eval was the wrong test (30 Nov)
+
+The Data page: every game runs 10 minutes of game time, and the score is the best value reached. All evals so far
+played 2 minutes, so they measured the opening of each game. That fits the evidence: offline gains that did not show
+on the LB (runs 9, 13, 14) and an offline ranking of v2 below v8 that the LB reverses. The Data page also says an
+unchanged resubmission typically moves 0.001-0.01, so run14 (0.317) vs run12 (0.332) is probably a real loss.
+
+eval14 checks a 10-minute version against the LB before trusting it: 14 games that are not at the cap in 2 minutes,
+seed 1, run12's agent (LB 0.332) in gga-qwen-eval and run14's agent (LB 0.317) in gga-eval-b, in parallel.
+If it ranks run12 above run14, it becomes the test for changes; if not, the LB itself is the test.
