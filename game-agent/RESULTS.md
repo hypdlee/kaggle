@@ -117,3 +117,8 @@ Largest offline gain on the v2 stack so far. Prepared as run14.
 Offline +0.044 (all 3 seeds) became 0.317 on the public LB, the lowest of the three v2 runs. Three times now an offline
 gain on the jam games has not shown on the leaderboard (run9, run13, run14), and the jam eval ranked v2 below v8 while
 the LB ranks it above. The jam-game eval does not predict the leaderboard and should no longer decide submissions.
+
+## eval14 (30 Nov): 10-minute games
+
+run12 agent 0.626 (norm3 0.311), run14 agent 0.703 (norm3 0.307); LB says 0.332 vs 0.317. The offline jam-game test
+does not predict the LB at 2 or 10 minutes. Decisions move to the LB.

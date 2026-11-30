@@ -53,3 +53,14 @@ unchanged resubmission typically moves 0.001-0.01, so run14 (0.317) vs run12 (0.
 eval14 checks a 10-minute version against the LB before trusting it: 14 games that are not at the cap in 2 minutes,
 seed 1, run12's agent (LB 0.332) in gga-qwen-eval and run14's agent (LB 0.317) in gga-eval-b, in parallel.
 If it ranks run12 above run14, it becomes the test for changes; if not, the LB itself is the test.
+
+## eval14 result (30 Nov): the 10-minute test does not match the LB either
+
+| agent | LB | 10-min norm | 10-min norm3 |
+|---|---|---|---|
+| run12 (unchanged 0.360 stack) | 0.332 | 0.626 | 0.311 |
+| run14 (+ repeat breaker + coach extras) | 0.317 | 0.703 | 0.307 |
+
+On norm the 10-minute test ranks run14 far above run12, the opposite of the LB; on norm3 they tie. One seed, 14 games,
+so noisy, but it does not confirm the LB order. The jam games are not a stand-in for the hidden games at any length.
+From here the public LB is the only test: compare versions there, two or three submissions a day.
