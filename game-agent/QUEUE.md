@@ -42,4 +42,4 @@ run9 question: do 512 px frames help on the leaderboard too? Offline eval2 had t
 | run14 | done **0.317** (29 Nov) | run13 + coach extras (cell 12d) | offline eval12 0.705 vs 0.661; LB lowest of the v2 runs |
 | run15 | done **0.339** (best so far) | exact copy of kozykappa GGA LB[0.360] V6 | kozykappa's own run of the identical notebook: 0.360 |
 | run16 | done **0.301** (1 Dec) | 0.360 v10 + analyst writing a real-time controller (reasoning on) | below the 0.317-0.339 cluster |
-| run17 | submitted 1 Dec 10:47 | run16 with analyst reasoning off | compare with run16 |
+| run17 | done **0.314** (1 Dec) | run16 with analyst reasoning off | run16 0.301 |
