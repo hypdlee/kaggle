@@ -122,3 +122,10 @@ the LB ranks it above. The jam-game eval does not predict the leaderboard and sh
 
 run12 agent 0.626 (norm3 0.311), run14 agent 0.703 (norm3 0.307); LB says 0.332 vs 0.317. The offline jam-game test
 does not predict the LB at 2 or 10 minutes. Decisions move to the LB.
+
+## run15 (1 Dec): exact copy of the 0.360 notebook scores 0.339
+
+The identical notebook: 0.360 (kozykappa) and 0.339 (us). So on the real board one agent's runs spread at least ~0.02,
+more than the Data page's 0.001-0.01. All our v2-stack runs (0.317-0.339) and the public ones (0.351, 0.360) are one
+cluster. The server setup is not the explanation, and no change we made is distinguishable from luck with single
+submissions. Best so far: run15, 0.339.
