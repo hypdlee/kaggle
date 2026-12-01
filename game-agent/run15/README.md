@@ -10,3 +10,7 @@ Scores of the "same" agent: kozykappa V6 0.360, ozertuu v10 0.351, our fork of o
 identical resubmissions move 0.001-0.01, so run15 tests whether the serving setup, not the agent, explains the gap.
 (kozykappa's later versions: v8 with a thinking coach scored 0.327; source of v8 saved here as kozykappa_gga_lb_0360_latest_v8.ipynb.)
 Log check: clean 529 s, model ready 510 s, agent loaded, placeholder written. Submitted 30 Nov 2026 15:20 Malta time with Ankit's yes.
+
+## Result
+
+Public 0.339. kozykappa's own run of the identical notebook scored 0.360: a 0.021 gap for an exact copy.
