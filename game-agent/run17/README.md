@@ -1,0 +1,3 @@
+# run17: run16 with the analyst's reasoning off
+
+In eval15 the reasoning used its whole 2,400-token budget in most rounds (6-8 rounds per 3-minute game). Without it, rounds are a few seconds, so the controller is revised far more often. Same notebook otherwise. Submitted alongside run16 to compare on the LB.
