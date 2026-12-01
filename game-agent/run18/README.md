@@ -1,0 +1,3 @@
+# run18: reflexes (cell 12h, H_MODE=reflex)
+
+See PRIOR_WORK.md. Mock test: reflexes fired 27 times in 60 s, every fire reached the actor prompt; the progress gate switched them off after 30 s without a score rise. Analyst reasoning off.
