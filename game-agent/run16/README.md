@@ -14,3 +14,7 @@ roads 1.0. Analyst rounds are slow: 6-8 per 3-minute game, and in most of them t
 offline scores do not predict the LB).
 Notebook log (version 4): clean, "analyst + controller on | thinking on", agent loaded, placeholder written; the model
 server was slow this time (serving at 782 s with the model still starting; it keeps loading while the first game runs).
+
+## Result
+
+Public 0.301, below the old design's 0.317-0.339. run17 (reasoning off) still scoring.
