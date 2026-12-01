@@ -41,3 +41,4 @@ run9 question: do 512 px frames help on the leaderboard too? Offline eval2 had t
 | run13 | done **0.322** (29 Nov, about 8 h) | run12 + repeat breaker (cell 12b) | offline eval11 +0.020; LB -0.010 vs run12, inside the noise |
 | run14 | done **0.317** (29 Nov) | run13 + coach extras (cell 12d) | offline eval12 0.705 vs 0.661; LB lowest of the v2 runs |
 | run15 | done **0.339** (best so far) | exact copy of kozykappa GGA LB[0.360] V6 | kozykappa's own run of the identical notebook: 0.360 |
+| run16 | submitted 1 Dec 09:25 | 0.360 v10 + analyst writing a real-time controller (reasoning on) | first agent of the new design |
