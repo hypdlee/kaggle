@@ -7,3 +7,7 @@ Log (juniorak/gga-eval-b v5): clean 397 s, mode rollback, model ready 378 s, pla
 ## Result
 
 Public 0.293.
+
+## Result
+
+Public 0.293 (run15 base 0.339, run17 0.314). Below the base.
