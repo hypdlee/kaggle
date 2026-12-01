@@ -43,5 +43,5 @@ run9 question: do 512 px frames help on the leaderboard too? Offline eval2 had t
 | run15 | done **0.339** (best so far) | exact copy of kozykappa GGA LB[0.360] V6 | kozykappa's own run of the identical notebook: 0.360 |
 | run16 | done **0.301** (1 Dec) | 0.360 v10 + analyst writing a real-time controller (reasoning on) | below the 0.317-0.339 cluster |
 | run17 | done **0.314** (1 Dec) | run16 with analyst reasoning off | run16 0.301 |
-| run18 | submitted 1 Dec 17:25 | reflexes (12g+12h reflex) | |
-| run19 | submitted 1 Dec 17:24 | controller that hands back (12g+12h rollback) | |
+| run18 | done **0.311** | reflexes (12g+12h reflex) | |
+| run19 | done **0.293** | controller that hands back (12g+12h rollback) | |
