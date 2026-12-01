@@ -63,19 +63,45 @@ def recomb_values(p, prog):
         R[d] = v; out.append((op, a, b, v))
     return out
 
+def closure_edges(Ul, S0):
+    """every a op b = v with a, b, v all among the known values (numpy when available)"""
+    Us = set(Ul); edges = {}
+    def add(v, e):
+        if v not in S0 and v != e[1] and v != e[2]: edges.setdefault(v, set()).add(e)
+    try:
+        import numpy as np
+        A = np.array(Ul, dtype=np.int64); n = len(A)
+        for i in range(n):
+            a = int(A[i])
+            for op, row in (('+', A + a), ('-', a - A)):
+                hit = np.nonzero(np.isin(row, A, assume_unique=False) & (row > 0))[0]
+                for j in hit:
+                    b = int(A[j]); add(a + b if op == '+' else a - b, (op, a, b))
+            lim = A[-1] // a if a else 0
+            m = np.nonzero(A <= lim)[0]
+            if len(m):
+                row = A[m] * a; hit = np.nonzero(np.isin(row, A))[0]
+                for j in hit: b = int(A[m[j]]); add(a * b, ('*', a, b))
+            hit = np.nonzero((A > 0) & (a % np.where(A > 0, A, 1) == 0))[0]
+            for j in hit:
+                b = int(A[j]); v = a // b
+                if v in Us: add(v, ('/', a, b))
+        return edges
+    except ImportError:
+        pass
+    for a in Ul:
+        for b in Ul:
+            for op, v in (('+', a + b), ('-', a - b), ('*', a * b)):
+                if v in Us: add(v, (op, a, b))
+            if a % b == 0 and a // b in Us: add(a // b, ('/', a, b))
+    return edges
+
 def recomb_solve(p, progs, tl, workers):
     from ortools.sat.python import cp_model
     best = progs[0]; S0 = set(p['start']); U = set(S0)
     for pr in progs:
         for op, a, b, v in recomb_values(p, pr): U.add(v)
-    Ul = sorted(U); Us = set(Ul); edges = {}
-    for a in Ul:                       # closure: every a op b = v among known values
-        for b in Ul:
-            for op, v in (('+', a + b), ('-', a - b), ('*', a * b)):
-                if v in Us and v not in S0 and v != a and v != b: edges.setdefault(v, set()).add((op, a, b))
-            if a % b == 0:
-                v = a // b
-                if v in Us and v not in S0 and v != a and v != b: edges.setdefault(v, set()).add(('/', a, b))
+    Ul = sorted(U); Us = set(Ul); edges = closure_edges(Ul, S0)
     m = cp_model.CpModel(); X = {v: m.NewBoolVar('') for v in Ul if v not in S0}; n = len(Ul)
     pos = {v: (0 if v in S0 else m.NewIntVar(1, n, '')) for v in Ul}; Y = {}
     for v, es in edges.items():
