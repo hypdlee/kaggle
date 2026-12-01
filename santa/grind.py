@@ -15,7 +15,9 @@ Usage (second PowerShell window, leave auto_win.py running in the first):
 
 Safe to stop with Ctrl+C at any time; wins are kept and it resumes where it was.
 """
-import argparse, json, os, random, sys, time, datetime
+import argparse, json, os, random, sys, time, datetime, warnings
+warnings.filterwarnings('ignore')            # also applies inside the worker processes
+os.environ.setdefault('PYTHONWARNINGS', 'ignore')
 from multiprocessing import Pool, cpu_count
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
