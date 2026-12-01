@@ -129,3 +129,9 @@ The identical notebook: 0.360 (kozykappa) and 0.339 (us). So on the real board o
 more than the Data page's 0.001-0.01. All our v2-stack runs (0.317-0.339) and the public ones (0.351, 0.360) are one
 cluster. The server setup is not the explanation, and no change we made is distinguishable from luck with single
 submissions. Best so far: run15, 0.339.
+
+## run16 / run17 (1 Dec): analyst writing a real-time controller
+
+run16 (reasoning on) 0.301, run17 (reasoning off, more rounds) 0.314. Both below the old agent (0.317-0.339). The
+controller takes over most ticks once installed, including in games where it plays badly (eval15: falling_down and
+hyperspace 0 with the controller on 75% / 50% of ticks), and nothing hands the game back when it makes no progress.
