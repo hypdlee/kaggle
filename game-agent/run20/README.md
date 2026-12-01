@@ -33,3 +33,10 @@ code cell was also left after the agent cell by the editor; it does nothing.
 
 These only show the mechanism works and does no harm in the cases tried. The offline jam-game eval has not predicted
 the leaderboard, so the board is the only real test.
+
+## Log check (version 1, 2 Dec 2026)
+
+Successfully ran in 768 s. `cell12m sha fe50a03f6b33` (matches cell12m.py) and `replay what scores on` (the self-check
+found the agent cell it was written for). Agent loaded, placeholder written. This run's model weights took 674 s to
+precache (run15: ready at 510 s), so the save run reached the serve cell with the model still starting; that is
+Kaggle disk speed, not the added cell (which ran at 53 s and loads no files).
