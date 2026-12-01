@@ -6,8 +6,4 @@ Log (juniorak/gga-agent-0-360 v6): clean 404 s, mode reflex, model ready 385 s, 
 
 ## Result
 
-Public 0.311.
-
-## Result
-
 Public 0.311 (run15 base 0.339, run17 0.314). Below the base.
