@@ -53,3 +53,7 @@ the serve cell while the model was still starting. Kaggle's disk speed caused th
 53 s and loads no files.
 
 I submitted version 1 (submission.parquet) on 2 Dec 2026 at 07:55 Malta time, after Ankit said yes.
+
+## Result
+
+Public 0.315. That is below the run15 base at 0.339, by 0.024. The noise between identical runs of this notebook is about 0.02, so this addition at best did nothing and may have hurt.

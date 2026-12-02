@@ -141,3 +141,7 @@ hyperspace 0 with the controller on 75% / 50% of ticks), and nothing hands the g
 All four analyst designs (run16-19: 0.301, 0.314, 0.311, 0.293) score below the plain 0.360 agent (run15 0.339,
 run12 0.332). What they share: the analyst replaces the tuned background coach and keeps a model request running
 all the time next to the actor on a server limited to 2 concurrent requests. Best so far remains run15, 0.339.
+
+## run20 (2 Dec): 0.339 notebook + replay what scores, 0.315
+
+Below the 0.339 base by 0.024, at or past the edge of the noise. Score-gated replay did not help on the hidden games.
