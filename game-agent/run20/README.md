@@ -40,3 +40,5 @@ Successfully ran in 768 s. `cell12m sha fe50a03f6b33` (matches cell12m.py) and `
 found the agent cell it was written for). Agent loaded, placeholder written. This run's model weights took 674 s to
 precache (run15: ready at 510 s), so the save run reached the serve cell with the model still starting; that is
 Kaggle disk speed, not the added cell (which ran at 53 s and loads no files).
+
+Submitted 2 Dec 2026 07:55 Malta time with Ankit's yes (version 1, submission.parquet).
