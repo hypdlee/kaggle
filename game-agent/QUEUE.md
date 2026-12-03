@@ -46,3 +46,7 @@ run9 question: do 512 px frames help on the leaderboard too? Offline eval2 had t
 | run18 | done **0.311** | reflexes (12g+12h reflex) | |
 | run19 | done **0.293** | controller that hands back (12g+12h rollback) | |
 | run20 | done **0.315** (2 Dec) | run15 0.339 notebook unchanged + replay-what-scores cell | base 0.339 |
+| run21 | done **0.326** | run20 with replay disabled, 0.25 s actor pacing | replay-off control |
+| run22 | done **0.338** | run21 with 0.20 s actor pacing | compare with run21 |
+| run23 | done **0.320** | run21 plus numeric-key parser fix, 0.25 s actor pacing | compare with run21 |
+| run24 | submitted; scoring pending (3 Dec 17:34 local) | run22 plus planner memory, without numeric-key fix | compare with run22 |
