@@ -13,7 +13,8 @@ games, so differences between them come from the unseen games only.
 | run5 | 27 Nov 00:08 | v2, identical to run 2 (Version 3 resubmitted, noise check) | **0.321** | `run5` |
 | run6 | 27 Nov 08:05 | v2 + fix + key probe only | 0.311 | `run6` |
 
-Current best final pick: **run 2's notebook (Version 3): 0.320 and 0.321 on two submissions (runs 2 and 5)**.
+At this early stage the best final pick was run 2's notebook (Version 3):
+0.320 and 0.321 on two submissions (runs 2 and 5). The current best is run 15 at 0.339.
 
 **Reading runs 2 to 5:** the noise check (run 5) resubmitted run 2 unchanged and scored 0.321 vs 0.320, so
 run-to-run noise is about 0.001. Against the run 2 / run 5 average (0.3205): full v3 (run 3, 0.313) is about -0.007,
@@ -144,4 +145,26 @@ all the time next to the actor on a server limited to 2 concurrent requests. Bes
 
 ## run20 (2 Dec): 0.339 notebook + replay what scores, 0.315
 
-Below the 0.339 base by 0.024, at or past the edge of the noise. Score-gated replay did not help on the hidden games.
+Below the 0.339 base by 0.024. One submission per variant does not establish
+whether score-gated replay caused the difference.
+
+## Runs 21-24 (3 Dec)
+
+| Run | Candidate | Public score / status |
+| --- | --- | --- |
+| run21 | Run20 with replay disabled, 0.25 s actor pacing | 0.326 |
+| run22 | Run21 with 0.20 s actor pacing | 0.338 |
+| run23 | Run21 with numeric-key parser fix, 0.25 s actor pacing | 0.320 |
+| run24 | Run22 plus planner-memory ablation; numeric-key fix excluded | Submitted; notebook running as of 17:34 local time, score pending |
+
+Run15 remains the best verified submission at **0.339**. Run22 is 0.012 above
+Run21, but one score each does not prove that faster pacing caused the gain.
+Run23 is 0.006 below Run21; it also differs from Run22 in pacing, so its
+0.018 deficit cannot be attributed to the numeric-key fix. A controlled next
+comparison is Run22 with only that fix added, with repeats to assess variation.
+
+Run24's initial RTX Pro 6000 notebook run succeeded; its competition
+submission is a separate hidden-game rerun. Its bounded action/screen-change
+and unverified-hypothesis memory is an experiment, not evidence of a score
+gain. The candidate passed focused local tests with mocked model responses;
+those tests are not gameplay evaluation.
