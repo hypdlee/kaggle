@@ -155,7 +155,7 @@ whether score-gated replay caused the difference.
 | run21 | Run20 with replay disabled, 0.25 s actor pacing | 0.326 |
 | run22 | Run21 with 0.20 s actor pacing | 0.338 |
 | run23 | Run21 with numeric-key parser fix, 0.25 s actor pacing | 0.320 |
-| run24 | Run22 plus planner-memory ablation; numeric-key fix excluded | Submitted; notebook running as of 17:34 local time, score pending |
+| run24 | Run22 plus planner-memory ablation; numeric-key fix excluded | 0.331 |
 
 Run15 remains the best verified submission at **0.339**. Run22 is 0.012 above
 Run21, but one score each does not prove that faster pacing caused the gain.
@@ -164,7 +164,9 @@ Run23 is 0.006 below Run21; it also differs from Run22 in pacing, so its
 comparison is Run22 with only that fix added, with repeats to assess variation.
 
 Run24's initial RTX Pro 6000 notebook run succeeded; its competition
-submission is a separate hidden-game rerun. Its bounded action/screen-change
+submission is a separate hidden-game rerun, which scored **0.331**, 0.007
+below Run22's 0.338. One run each cannot establish whether the memory change
+caused the difference. Its bounded action/screen-change
 and unverified-hypothesis memory is an experiment, not evidence of a score
 gain. The candidate passed focused local tests with mocked model responses;
 those tests are not gameplay evaluation.
