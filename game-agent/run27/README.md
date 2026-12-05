@@ -13,3 +13,7 @@ updates per game.
 
 Plan: submit run26 twice and run27 twice on the same day. The same code has scored 0.339, 0.374 and 0.388, so one
 run each cannot separate them.
+
+## Submission
+
+Saved on Kaggle as Version 6 ("run27 coach 128k think 4000") of juniorak/gga-0-388-stateful-thinking-coach-fast-actor. It is run26 with one more change: coach thinking at 4000 instead of 2000. The save log ended with "Loaded agent: Agent". Submitted once on Sat 5 Dec 2026, about 19:40 Oslo time, about 45 minutes after run26. Score: pending (about 6 to 8 hours).
