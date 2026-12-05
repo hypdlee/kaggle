@@ -12,8 +12,10 @@ conversation per game, so the coach keeps its own earlier reasoning; a journal o
 and the frame before the last scene change; genre tips; menu and unstick probes mostly limited to the first 15 s; and
 small Python controllers the coach can write for fast real-time games.
 
-The notebook file is not in this folder. The browser tool could not open Kaggle pages on 3-5 Dec, so I could not
-download it.
+`gga_run25_ankit_copy.ipynb` is Ankit's saved copy (uploaded 5 Dec). Its 33 code cells are byte-identical to
+`gga388_public_v2.ipynb`, the public source downloaded on 5 Dec (that download still had the author's older title
+cell, so it is probably version 1, the one that scored 0.388). Only the title cell differs. The saved run did not load
+the model: this notebook starts the model server only in the competition rerun, by design.
 
 ## Result
 
