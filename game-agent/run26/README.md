@@ -18,3 +18,9 @@ The risk is that GGA games run in real time, so a slower coach reply costs play 
 prompt prefix, so each call only processes the new turn, and Franzen measured 95% of the 64k decode speed at 128k.
 
 Wait for run25's score before reading run26's: run26 is only meaningful compared with run25.
+
+## Submission
+
+Saved on Kaggle as Version 5 ("run26 coach 128k") of juniorak/gga-0-388-stateful-thinking-coach-fast-actor, with thinking back at 2000 (the 128k context, trim at 100000 and keep 8 pairs are the only changes). The save log ended with "Loaded agent: Agent". Submitted once on Sat 5 Dec 2026, about 18:55 Oslo time. Score: pending (about 6 to 8 hours).
+
+The first two saves (versions 2 and 3, run26 and run27) sat in Kaggle's GPU queue for over 30 minutes and were cancelled at Ankit's request, then run26 was saved again. Run27 (thinking 4000) has not been run; its notebook file is in run27/.
