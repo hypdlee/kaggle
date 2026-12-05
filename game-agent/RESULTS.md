@@ -170,3 +170,7 @@ caused the difference. Its bounded action/screen-change
 and unverified-hypothesis memory is an experiment, not evidence of a score
 gain. The candidate passed focused local tests with mocked model responses;
 those tests are not gameplay evaluation.
+
+## run25 (5 Dec): exact copy of the public 0.388 notebook, 0.339
+
+Same as run15. The author got 0.374 and 0.388 with the same code, so the spread between runs of one notebook is about 0.05. Single submissions cannot measure smaller effects.

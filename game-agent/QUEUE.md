@@ -50,4 +50,4 @@ run9 question: do 512 px frames help on the leaderboard too? Offline eval2 had t
 | run22 | done **0.338** | run21 with 0.20 s actor pacing | compare with run21 |
 | run23 | done **0.320** | run21 plus numeric-key parser fix, 0.25 s actor pacing | compare with run21 |
 | run24 | done **0.331** | run22 plus planner memory, without numeric-key fix | compare with run22's 0.338 |
-| run25 | submitted by Ankit from his phone, 5 Dec ~01:30 Malta | exact fork of kindasomethin "GGA 0.388 Stateful Thinking Coach + Fast Actor" | that notebook scored 0.374 and 0.388 in two runs |
+| run25 | done **0.339** (5 Dec, read by Ankit) | exact fork of kindasomethin "GGA 0.388 Stateful Thinking Coach + Fast Actor" | that notebook scored 0.374 and 0.388 in two runs |

@@ -19,4 +19,5 @@ the model: this notebook starts the model server only in the competition rerun, 
 
 ## Result
 
-Pending.
+Public 0.339, the same as our best (run15). The author's two runs of this code scored 0.374 and 0.388, so three
+runs of identical code span 0.339 to 0.388. One submission cannot tell apart changes smaller than about 0.05.
