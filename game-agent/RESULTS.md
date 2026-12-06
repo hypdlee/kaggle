@@ -180,3 +180,6 @@ run26 (128k coach context, thinking 2000): public 0.350. Run25 (same notebook wi
 
 ## run27 result (6 Dec 2026)
 run27 (128k coach context, thinking 4000): public 0.359. run26 (thinking 2000): 0.350. One run each, so no conclusion.
+
+## run28 result (6 Dec 2026)
+run28 (exact repeat of run27, thinking 4000): public 0.353. run27 + run28 average 0.356 (0.359, 0.353). run26 (thinking 2000) 0.350, run25 (64k public copy) 0.339. The two identical runs differ by only 0.006 this time. Thinking 4000 vs 2000 is not separated; the 128k variants all sit 0.011 to 0.020 above our one 64k run.
