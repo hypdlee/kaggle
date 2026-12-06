@@ -46,3 +46,7 @@ The first test's actor did not match the real one, so the result above could not
 - If 2 of 4: borderline; run30 = the same change, but judged only on the average of two submissions.
 - If 0 or 1 of 4: the stale idea is wrong and is dropped. The next change comes from Franzen's list instead (clearer action-and-result history, stale-state guard).
 - Separately, if the actor's mean reply time while the coach thinks is more than double its time alone, the coach is also slowing the player, which is its own problem to fix.
+
+## Version 7 was also submitted (6 Dec 2026, about 12:09 Malta time)
+
+Version 7 ("run29 speed test (FULL_COMMIT, think 4000)") appears in the competition submissions list, submitted from Ankit's account at about 12:09 Malta time, without a description. In the competition rerun the speed-test cell does not run (`FULL_COMMIT and not RERUN` is False there), and `FULL_COMMIT` changes nothing in the rerun, so this submission plays exactly run27's code. Its score is a third reading of thinking 4000 alongside run27 (0.359) and run28 (0.353).
