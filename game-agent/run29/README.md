@@ -30,3 +30,19 @@ Reading:
 - Two of the three solo calls used the whole 4600-token budget (finish=length), which in the game triggers an extra fallback call.
 - The draft model is accepted about half the time (2.5 of 4 tokens). Raising SPEC_STEPS is not supported by this; the shared GPU between coach and actor matters more.
 
+
+## run29b: realistic speed test (Kaggle Version 8, saved 6 Dec 2026 about 12:15 Malta time)
+
+The first test's actor did not match the real one, so the result above could not show whether real coach replies go stale. Version 8 replaces the test cell (`speed_test_v2_inner.py`, run through `exec` in one line) with one that uses the notebook's own code paths:
+
+- actor: `MANAGER.generate(SYSTEM_ACT, [screenshot], prompt, '', ACT_MAX_TOKENS=56, 'line')` with a 1024x576 screenshot, then a 0.25 s pause (`ACT_SECONDS`), as in `QwenAgent.step`;
+- coach: `FlashNextBackend.generate(SYSTEM_PLAN, 4 images, text, 'SCREEN:', PLAN_MAX_TOKENS=1000, 'plan', None, convo)`, the stateful conversation with its fallback call, 4 calls in a row per setting;
+- first 20 s actor alone, then 4 coach calls at COACH_THINK 4000 and 4 at 2000, the actor running throughout.
+
+### Decision rule, written before the result
+
+- Count coach calls over COACH_STALE_S = 75 s.
+- If 3 or 4 of the 4 calls at thinking 4000 are over 75 s: the stale limit is throwing away coach work in real games. run30 = run27 (thinking 4000) with COACH_STALE_S = 150, submitted twice.
+- If 2 of 4: borderline; run30 = the same change, but judged only on the average of two submissions.
+- If 0 or 1 of 4: the stale idea is wrong and is dropped. The next change comes from Franzen's list instead (clearer action-and-result history, stale-state guard).
+- Separately, if the actor's mean reply time while the coach thinks is more than double its time alone, the coach is also slowing the player, which is its own problem to fix.
