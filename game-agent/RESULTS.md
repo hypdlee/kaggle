@@ -174,3 +174,6 @@ those tests are not gameplay evaluation.
 ## run25 (5 Dec): exact copy of the public 0.388 notebook, 0.339
 
 Same as run15. The author got 0.374 and 0.388 with the same code, so the spread between runs of one notebook is about 0.05. Single submissions cannot measure smaller effects.
+
+## run26 result (6 Dec 2026)
+run26 (128k coach context, thinking 2000): public 0.350. Run25 (same notebook without the change) scored 0.339; the author's runs scored 0.374 and 0.388. One run each, so no conclusion yet.
