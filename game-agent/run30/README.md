@@ -12,4 +12,8 @@ Why (from run29b, game-like test): at thinking 2000 a coach call takes 5 to 15 s
 
 Plan: submit twice (run30a, run30b) and judge on the average against run26 (0.350) and run27/28 (0.356 average).
 
-Score: pending.
+Save log (Version 9): clean, 27.5 s, model server not started (FULL_COMMIT off), no speed-test output, ends with "Loaded agent: Agent" and the placeholder submission.
+
+Submissions:
+- run30a: submitted Sun 6 Dec 2026 about 14:15 Malta time. Score pending.
+- run30b: not yet. Kaggle allows 2 pending submissions per team, and two were scoring (Version 7 from about 12:09 and run30a). It goes in when one finishes.
