@@ -50,3 +50,26 @@ The first test's actor did not match the real one, so the result above could not
 ## Version 7 was also submitted (6 Dec 2026, about 12:09 Malta time)
 
 Version 7 ("run29 speed test (FULL_COMMIT, think 4000)") appears in the competition submissions list, submitted from Ankit's account at about 12:09 Malta time, without a description. In the competition rerun the speed-test cell does not run (`FULL_COMMIT and not RERUN` is False there), and `FULL_COMMIT` changes nothing in the rerun, so this submission plays exactly run27's code. Its score is a third reading of thinking 4000 alongside run27 (0.359) and run28 (0.353).
+
+### run29b result (Version 8 save run, 863 s, server ready at 707 s)
+
+Actor alone (20 s): 34 calls, mean 0.35 s per call.
+
+| Coach call | think 4000: seconds | conversation tokens after | think 2000: seconds | conversation tokens after |
+|---|---|---|---|---|
+| 1 | 35.0 | 7962 | 15.4 | 6387 |
+| 2 | 18.6 | 12588 | 4.9 | 9425 |
+| 3 | 17.2 | 17001 | 7.9 | 12848 |
+| 4 | 12.3 | 20738 | 6.3 | 16045 |
+| mean / max | 20.8 / 35.0 | | 8.6 / 15.4 | |
+| over 75 s | 0 of 4 | | 0 of 4 | |
+| fallback calls | 0 | | 0 | |
+| actor while coach thinks | 134 calls, mean 0.37 s | | 57 calls, mean 0.36 s | |
+
+Decision (by the rule written before the result): 0 of 4 calls over 75 s, so **the stale-limit idea is dropped and run30 is not submitted with COACH_STALE_S = 150.**
+
+Also: the actor's reply time is unchanged while the coach thinks (0.35 s alone, 0.36 to 0.37 s alongside), so the coach does not slow the player.
+
+The first test's 89 s coach call came from its unrealistic actor (back-to-back requests with no pause) and is not what happens in a game. With the real actor (0.25 s pause, screenshot, up to 56 tokens) the GPU has room for both.
+
+What this says about scores: speed is not the bottleneck at either thinking setting. The coach answers within 5 to 35 s, about as often as it is asked (every 15 s, 6 s while a controller plays). Further speed tuning (SPEC_STEPS, stale limit) is unlikely to move the score.
