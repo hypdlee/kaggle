@@ -16,4 +16,4 @@ run each cannot separate them.
 
 ## Submission
 
-Saved on Kaggle as Version 6 ("run27 coach 128k think 4000") of juniorak/gga-0-388-stateful-thinking-coach-fast-actor. It is run26 with one more change: coach thinking at 4000 instead of 2000. The save log ended with "Loaded agent: Agent". Submitted once on Sat 5 Dec 2026, about 19:40 Oslo time, about 45 minutes after run26. Score: pending (about 6 to 8 hours).
+Saved on Kaggle as Version 6 ("run27 coach 128k think 4000") of juniorak/gga-0-388-stateful-thinking-coach-fast-actor. It is run26 with one more change: coach thinking at 4000 instead of 2000. The save log ended with "Loaded agent: Agent". Submitted once on Sat 5 Dec 2026, about 19:40 Oslo time, about 45 minutes after run26. Score: 0.359 on the public board (Sun 6 Dec 2026). run26 scored 0.350, the public copy 0.339, the author's runs 0.374 and 0.388. One run each, inside the noise (about 0.05), so 4000 vs 2000 thinking is not separated yet.

@@ -177,3 +177,6 @@ Same as run15. The author got 0.374 and 0.388 with the same code, so the spread 
 
 ## run26 result (6 Dec 2026)
 run26 (128k coach context, thinking 2000): public 0.350. Run25 (same notebook without the change) scored 0.339; the author's runs scored 0.374 and 0.388. One run each, so no conclusion yet.
+
+## run27 result (6 Dec 2026)
+run27 (128k coach context, thinking 4000): public 0.359. run26 (thinking 2000): 0.350. One run each, so no conclusion.
